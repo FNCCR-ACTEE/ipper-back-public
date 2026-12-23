@@ -1,0 +1,118 @@
+{
+  "body": [
+    {
+      "cle_interop_ban": "49328_68c08e_00144",
+      "code_insee": "49328",
+      "code_postal": "49400",
+      "distance_m": 10.11545653,
+      "lat": 47.25310901443222,
+      "lon": -0.1080100009928564,
+      "nom_commune": "Saumur",
+      "nom_ld": "",
+      "nom_voie": "rue des landes de terrefort",
+      "numero": 144,
+      "rep": null,
+      "rnb_id": "17YQJPQQM2SX"
+    },
+    {
+      "cle_interop_ban": "49328_68c08e_00144",
+      "code_insee": "49328",
+      "code_postal": "49400",
+      "distance_m": 10.11545653,
+      "lat": 47.25310901443222,
+      "lon": -0.1080100009928564,
+      "nom_commune": "Saumur",
+      "nom_ld": "",
+      "nom_voie": "rue des landes de terrefort",
+      "numero": 144,
+      "rep": null,
+      "rnb_id": "J38DQG5KA6BT"
+    },
+    {
+      "cle_interop_ban": "49328_9vluut_00144",
+      "code_insee": "49328",
+      "code_postal": "49400",
+      "distance_m": 10.11706105,
+      "lat": 47.253109,
+      "lon": -0.10801,
+      "nom_commune": "Saumur",
+      "nom_ld": null,
+      "nom_voie": "Rue des Landes de Terrefort",
+      "numero": 144,
+      "rep": null,
+      "rnb_id": "J38DQG5KA6BT"
+    },
+    {
+      "cle_interop_ban": "49328_tvx6dv_00010",
+      "code_insee": "49328",
+      "code_postal": "49400",
+      "distance_m": 44.76523034,
+      "lat": 47.253157,
+      "lon": -0.108788,
+      "nom_commune": "Saumur",
+      "nom_ld": "",
+      "nom_voie": "Rue de la Terre Blanche",
+      "numero": 10,
+      "rep": null,
+      "rnb_id": "J38DQG5KA6BT"
+    },
+    {
+      "cle_interop_ban": "49328_tvx6dv_00024",
+      "code_insee": "49328",
+      "code_postal": "49400",
+      "distance_m": 108.32028765,
+      "lat": 47.253502,
+      "lon": -0.109631,
+      "nom_commune": "Saumur",
+      "nom_ld": "",
+      "nom_voie": "Rue de la Terre Blanche",
+      "numero": 24,
+      "rep": null,
+      "rnb_id": "J38DQG5KA6BT"
+    }
+  ],
+  "body_text": null,
+  "elapsed_ms": 285.8,
+  "headers": {
+    "content-range": "0-4/*",
+    "content-type": "application/json; charset=utf-8"
+  },
+  "json": {
+    "p_geom": {
+      "coordinates": [
+        [
+          [
+            -0.1082,
+            47.2532
+          ],
+          [
+            -0.1073,
+            47.2532
+          ],
+          [
+            -0.1073,
+            47.2543
+          ],
+          [
+            -0.1082,
+            47.2543
+          ],
+          [
+            -0.1082,
+            47.2532
+          ]
+        ]
+      ],
+      "type": "Polygon"
+    },
+    "p_rnb_ids": [
+      "17YQJPQQM2SX",
+      "J38DQG5KA6BT"
+    ]
+  },
+  "method": "POST",
+  "name": "rpc_linked_addresses",
+  "params": null,
+  "path": "/rpc/linked_addresses",
+  "status_code": 200
+}

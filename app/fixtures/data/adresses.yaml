@@ -1,0 +1,109 @@
+objects:
+  - data:
+      cle_interop_ban: "94080_6140_00009"
+      code_insee: "94080"
+      code_postal: "94300"
+      nom_commune: Vincennes
+      created_at: 2025-11-17 16:43:58.977991+00:00
+      nom_voie: Rue des Meuniers
+      numero: 9
+      position: 0101000020e6100000e658de550f78034017a06d35eb6c4840
+      rep: ""
+      updated_at: 2025-11-17 16:43:58.977991+00:00
+    model: app.models.Adresse
+  - data:
+      cle_interop_ban: "94080_1460_00006"
+      code_insee: "94080"
+      code_postal: "94300"
+      nom_commune: Vincennes
+      created_at: 2025-09-20 21:21:59.177747+00:00
+      nom_voie: "Rue Cl\xE9ment Vienot"
+      numero: 6
+      position: 0101000020e610000073d53c47e49b034066a032fe7d6c4840
+      rep: ""
+      updated_at: 2025-09-20 21:21:59.177747+00:00
+    model: app.models.Adresse
+  - data:
+      cle_interop_ban: "94080_5115_00054"
+      code_insee: "94080"
+      code_postal: "94300"
+      nom_commune: Vincennes
+      created_at: 2025-11-17 16:43:58.977991+00:00
+      nom_voie: "Rue des Laiti\xE8res"
+      numero: 54
+      position: 0101000020e6100000d811876c205d03402dd0ee90626c4840
+      rep: ""
+      updated_at: 2025-11-17 16:43:58.977991+00:00
+    model: app.models.Adresse
+  - data:
+      cle_interop_ban: "94080_3185_00003"
+      code_insee: "94080"
+      code_postal: "94300"
+      nom_commune: Vincennes
+      created_at: 2025-11-17 16:43:58.977991+00:00
+      nom_voie: "Rue Eug\xE8ne Renaud"
+      numero: 3
+      position: 0101000020e610000094a3005130830340792288f3706c4840
+      rep: ""
+      updated_at: 2025-11-17 16:43:58.977991+00:00
+    model: app.models.Adresse
+  - data:
+      cle_interop_ban: "94080_3185_00005"
+      code_insee: "94080"
+      code_postal: "94300"
+      nom_commune: Vincennes
+      created_at: 2025-09-20 21:21:59.177747+00:00
+      nom_voie: "Rue Eug\xE8ne Renaud"
+      numero: 5
+      position: 0101000020e61000001004c8d0b183034033fb3c46796c4840
+      rep: ""
+      updated_at: 2025-09-20 21:21:59.177747+00:00
+    model: app.models.Adresse
+  - data:
+      cle_interop_ban: "94080_8115_00082"
+      code_insee: "94080"
+      code_postal: "94300"
+      nom_commune: Vincennes
+      created_at: 2025-09-20 21:21:59.177747+00:00
+      nom_voie: Rue Raymond du Temple
+      numero: 82
+      position: 0101000020e6100000a2b77878cf810340cb65a3737e6c4840
+      rep: ""
+      updated_at: 2025-09-20 21:21:59.177747+00:00
+    model: app.models.Adresse
+  - data:
+      cle_interop_ban: "92046_5198_00073"
+      code_insee: "92046"
+      code_postal: "92240"
+      nom_commune: Malakoff
+      created_at: 2025-09-20 21:21:59.177747+00:00
+      nom_voie: Rue Louis Girard
+      numero: 73
+      position: 0101000020e6100000c2a38d23d6420240390b7bdae1674840
+      rep: null
+      updated_at: 2025-09-20 21:21:59.177747+00:00
+    model: app.models.Adresse
+  - data:
+      cle_interop_ban: "92046_1455_00055"
+      code_insee: "92046"
+      code_postal: "92240"
+      nom_commune: Malakoff
+      created_at: 2025-09-20 21:21:59.177747+00:00
+      nom_voie: Rue Chauvelot
+      numero: 55
+      position: 0101000020e6100000069d103ae87202409d47c5ff1d694840
+      rep: null
+      updated_at: 2025-09-20 21:21:59.177747+00:00
+    model: app.models.Adresse
+  - data:
+      cle_interop_ban: "94080_6160_00035"
+      code_insee: "94080"
+      code_postal: "94300"
+      nom_commune: Vincennes
+      created_at: 2025-11-17 16:43:58.977991+00:00
+      nom_voie: Rue Mirabeau
+      numero: 35
+      position: 0101000020e6100000340f60915f7f034026e318c91e6d4840
+      rep: ""
+      updated_at: 2025-11-17 16:43:58.977991+00:00
+    model: app.models.Adresse

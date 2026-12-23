@@ -1,0 +1,51 @@
+
+# Contrôle de version
+.git
+.gitignore
+# IDEs et éditeurs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Fichiers de build et environnement local
+**/.DS_Store
+**/.venv/
+**/.python-version
+
+# Cache Python
+**/__pycache__/
+**/*.py[cod]
+**/*.pyo
+**/*.pyd
+**/.Python
+**/.pytest_cache/
+**/.ruff_cache/
+
+# Tests et coverage (htmlcov et coverage reports only - tests/ needed for dev stage)
+**/htmlcov/
+**/coverage.xml
+**/.coverage
+**/.coverage.*
+
+# Documentation et fichiers build (keeping some for dev stage)
+docker-compose*.yml
+README.md
+**/*.md
+!CLAUDE.md
+
+# Scripts utilitaires (pas nécessaires en prod)
+**/scripts/
+
+# Fichiers de configuration développement
+**/config/**/*.env
+**/alembic.ini
+
+# Fichiers temporaires et logs
+**/*.log
+**/*.tmp
+**/.DS_Store
+**/Thumbs.db
+
+# Developer's real accounts, never shipped in an image
+app/fixtures/data/users.local.yaml

@@ -1,0 +1,104 @@
+objects:
+  - data:
+      created_at: 2025-09-20 21:21:59.177747+00:00
+      id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      adresse_principale_id: "94080_1460_00006"
+      usage_principal: autres
+      est_verifie: false
+      nom: Site de test Vincennes
+      op_id: "219400801"
+      emprise: 0106000020e6100000010000000103000000010000003d0000007403aa245796034033046cac696c4840827d193158960340af11e390686c484040fe1c3059960340bbd94180676c48409a6f8e84c798034094c86020636c4840495865f0419903400ca3d6ea616c4840fea3ca8ba7990340209e36f4606c4840cef7f829339a0340c6ce36925f6c484007d6ccb5c39a03407f3c16365e6c4840c358f0ec3c9b0340c692ef085d6c48402b91faa1889b0340086e10525c6c4840fd738703d79b0340f12b42565c6c48407a956bc0d69b0340a6a267695d6c4840f5b64f7dd69b0340ea629ae95e6c48400dcb0b55d69b034082078321616c4840dae55b1fd69b0340ea843c27626c4840cf6bec12d59b03405d895121686c484081728005d59b0340b6ce1a17696c4840347914f8d49b03406d4a2f206a6c4840e47fa8ead49b0340cb66d5e76a6c4840498dd0cfd49b0340e993ed8d6b6c484061a18ca7d49b03402636d5496c6c4840c9aeb48cd49b0340a1c74a276d6c484079b5487fd49b0340077316516e6c4840e1c27064d49b0340343932456f6c4840abddc02ed49b0340ac21dd74706c4840abddc02ed49b034051a8c9e7706c484013ebe813d49b0340649df17d716c4840c3f17c06d49b0340bdfc5fbf716c484076f810f9d39b0340c315bc8d726c4840db0539ded39b03409f39a1c6736c4840900ccdd0d39b03402d3608ce746c4840900ccdd0d39b0340c2375ecb756c4840900ccdd0d39b03405c865a2e766c48403e1361c3d39b0340492fd6dc766c4840f319f5b5d39b0340eadee57d776c4840a82089a8d39b034020f2a7d7776c484003717907d39b0340002fe9de796c4840d08bc9d1d29b0340beafecdd7a6c4840b8770dfad29b0340245bb8077c6c4840325717015f9b03409faaaee87b6c48408d367d2c339b034012f0c6dd7b6c4840ec12d55b039b0340ed7508d27b6c4840fb416ed0a89a034012c2b4b97b6c484004543882549a03405e8d0ea37b6c48401c68f459549a0340487952cb7b6c4840f80967b7969903407dd4cb947b6c48404fe0e709959903400bf90c4d7e6c48408fe046ca169903401579b4cc7d6c4840c96251c719990340f50a66a77a6c4840040539831a990340deb42ad3796c48400251e6d5ef980340653c11c4796c4840cfef8f52649803401f1a8288796c4840fcea05fa9f970340b27d3441796c4840b55a16026f9703407fc6962f796c4840b193b0259a9603401f3427d4786c484011e4a0849996034043662e70796c4840ac0b2e0c47960340b27d3441796c4840d436b4b74a960340f9c0e9b8756c4840f72180e552960340a0236f6f6d6c484072664f5d5496034084e2e9f06b6c48407403aa245796034033046cac696c4840
+      surface_totale: 1000.0
+      surfaces_manquantes: 0
+      est_incomplet: true
+      est_non_localise: false
+      updated_at: 2025-12-16 17:02:28.063622+00:00
+    model: app.models.site.Site
+  - data:
+      created_at: 2026-04-10 10:00:00.000000+00:00
+      id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+      adresse_principale_id: "94080_5115_00054"
+      usage_principal: administratif
+      est_verifie: true
+      est_incomplet: false
+      est_non_localise: false
+      nom: Site verifie Vincennes
+      op_id: "219400801"
+      emprise: 0106000020e610000001000000010300000001000000050000000000000000003e400000000000003e400000000000003e400000000000f03f400000000000f03f400000000000f03f400000000000f03f400000000000003e400000000000003e400000000000003e40
+      surface_totale: 500.0
+      surfaces_manquantes: 0
+      niveau_hpe: atteint
+      updated_at: 2026-04-10 10:00:00.000000+00:00
+    model: app.models.site.Site
+  - data:
+      created_at: 2026-04-10 10:00:00.000000+00:00
+      id: b2c3d4e5-f6a7-8901-bcde-f12345678901
+      adresse_principale_id: "94080_6140_00009"
+      usage_principal: administratif
+      est_verifie: false
+      est_incomplet: false
+      est_non_localise: false
+      nom: Site non verifie Vincennes
+      op_id: "219400801"
+      emprise: 0106000020e610000001000000010300000001000000050000000000000000003e400000000000003e400000000000003e400000000000f03f400000000000f03f400000000000f03f400000000000f03f400000000000003e400000000000003e400000000000003e40
+      surface_totale: 300.0
+      surfaces_manquantes: 0
+      niveau_hpe: atteint
+      updated_at: 2026-04-10 10:00:00.000000+00:00
+    model: app.models.site.Site
+  - data:
+      created_at: 2026-05-22 10:00:00.000000+00:00
+      id: c3d4e5f6-a7b8-9012-bcde-f12345678902
+      adresse_principale_id: "94080_1460_00006"
+      usage_principal: ecole
+      est_verifie: false
+      est_incomplet: true
+      est_non_localise: true
+      nom: Site non localise (manque emprise site)
+      op_id: "219400801"
+      emprise: null
+      surface_totale: 0.0
+      surfaces_manquantes: 0
+      updated_at: 2026-05-22 10:00:00.000000+00:00
+    model: app.models.site.Site
+  - data:
+      created_at: 2026-05-22 10:00:00.000000+00:00
+      id: d4e5f6a7-b890-1234-bcde-f12345678903
+      adresse_principale_id: "94080_5115_00054"
+      usage_principal: administratif
+      est_verifie: false
+      est_incomplet: true
+      est_non_localise: false
+      nom: Site non localise (manque emprise batiment)
+      op_id: "219400801"
+      emprise: 0106000020e610000001000000010300000001000000050000000000000000003e400000000000003e400000000000003e400000000000f03f400000000000f03f400000000000f03f400000000000f03f400000000000003e400000000000003e400000000000003e40
+      surface_totale: 100.0
+      surfaces_manquantes: 0
+      updated_at: 2026-05-22 10:00:00.000000+00:00
+    model: app.models.site.Site
+  - data:
+      created_at: 2026-05-22 10:00:00.000000+00:00
+      id: e5f6a7b8-9012-3456-bcde-f12345678904
+      id_bdnb: SITE-BDNB-001
+      nom: Site Importe avec donnees d'import
+      op_id: "219400801"
+      adresse_label_import: 10 Rue de la Paix
+      code_postal_import: "75002"
+      nom_commune_import: Paris
+      parcelles_import: 75102000AB0001
+      est_verifie: false
+      est_incomplet: true
+      est_non_localise: true
+      updated_at: 2026-05-22 10:00:00.000000+00:00
+    model: app.models.site.Site
+  - data:
+      created_at: 2026-05-22 10:00:00.000000+00:00
+      id: f6a7b890-1234-5678-bcde-f12345678905
+      id_bdnb: SITE-BDNB-002
+      nom: Site Importe sans donnees d'import
+      op_id: "219400801"
+      est_verifie: false
+      est_incomplet: true
+      est_non_localise: true
+      updated_at: 2026-05-22 10:00:00.000000+00:00
+    model: app.models.site.Site

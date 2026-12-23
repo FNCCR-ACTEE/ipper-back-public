@@ -1,0 +1,38 @@
+// Important: these settings should be aligned with other configuration files (ruff.toml, .gitattributes, .editorconfig, etc.)
+
+// General rule in this config : we stick to formatting and linting rules here that will be checked by CI/CD
+// We don't enforce any editor settings, so that developers can use their own preferences
+
+{
+  // General settings
+  "files.eol": "\n",
+  "files.encoding": "utf8",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+  "editor.insertSpaces": true,
+  "editor.tabSize": 4,
+  "editor.detectIndentation": false,
+  "editor.formatOnSave": true,
+
+  // Language-specific linting and formatting
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff"
+  },
+  "[Makefile]": {
+    "editor.insertSpaces": false,
+    "editor.detectIndentation": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+  "[yaml][json]": {
+    "editor.tabSize": 2,
+    "editor.defaultFormatter": "esbenp.prettier-vscode"
+  },
+
+  // Additional settings for Python analysis
+  "python.analysis.extraPaths": ["."],
+  "python.envFile": "${workspaceFolder}/app/config/{environment}/.env",
+  "python.analysis.autoSearchPaths": true,
+  "python.analysis.indexing": true,
+  "python-envs.defaultEnvManager": "ms-python.python:system",
+  "python-envs.pythonProjects": []
+}

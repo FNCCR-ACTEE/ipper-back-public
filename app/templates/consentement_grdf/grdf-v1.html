@@ -1,0 +1,222 @@
+{#
+  GRDF consent text, version grdf-v1: consent form of the GRDF ADICT contract
+  (annexe 3, pages 35-36), filled from the frozen proof of a consent and
+  rendered to PDF by xhtml2pdf (app/services/grdf_preuve.py).
+
+  NEVER EDIT THE WORDING: a proof generated later must show what the signer
+  accepted. A change of text is a new version, in a new file registered in
+  app/constants/consentement_grdf.py.
+
+  Context (built by construire_contexte, every key always present):
+    titulaire     raison_sociale, courriel, telephone
+    tiers         forme_juridique, denomination_sociale, nom_commercial,
+                  identifiant, adresse, code_postal, commune, contact_postal,
+                  contact_courriel
+    donnees       booleans: publiees, informatives, contractuelles, techniques
+    periode       debut, fin
+    pces          list of {numero, code_postal}
+    pces_ajoutes  list of {numero, code_postal, declare_le}
+    date_debut, date_fin
+    signataire    nom, prenom, email
+    accepte_le_date, accepte_le_heure
+    champs        list of {libelle, coche}
+    ip, user_agent, texte_version, genere_le
+
+  Dates come already formatted (DD/MM/YYYY); a missing value is None.
+#}
+{%- set CASE_VIDE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkAQAAAADJe6U1AAAALUlEQVR42s3IMQHAIBAEsFwNFMm1/AqOpQsOWDIkxfiwHvD7tnXMnU6SY1LMBouyCLU+HjrNAAAAAElFTkSuQmCC" -%}
+{%- set CASE_COCHEE = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACQAAAAkAQAAAADJe6U1AAAAi0lEQVR42lXOsU3DYBgG4ed/5cId3iCZBGUENiBjUKRIQUEHIyQbMELEJGEDu3Nh+UuDhNxcccXpWmFyxhDwx6eqsjFu7uLoW2r0Jm2uXpzWQTwve7GbD3yOxxqivxJdiHT/nXUhlpWYX4nx6yx++5v46e7iPaNU32Zpgw9x8SIO9turqbW2Ma0wPQDUxiehccUArgAAAABJRU5ErkJggg==" -%}
+
+{#- Checkbox as an image: the standard PDF fonts have no such glyph. -#}
+{%- macro case(cochee) -%}
+<img src="{{ CASE_COCHEE if cochee else CASE_VIDE }}" width="7" height="7" />
+{%- endmacro -%}
+
+{%- macro champ(valeur, vide="") -%}
+{%- if valeur -%}<span class="valeur">{{ valeur }}</span>{%- else -%}{{ vide }}{%- endif -%}
+{%- endmacro -%}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Formulaire de consentement GRDF ADICT</title>
+<style>
+  @page {
+    size: a4 portrait;
+    margin: 1.4cm 1.5cm 1.8cm 1.5cm;
+    @frame pied_de_page {
+      -pdf-frame-content: pied;
+      bottom: 0.7cm;
+      left: 1.5cm;
+      right: 1.5cm;
+      height: 0.6cm;
+    }
+  }
+  body { font-family: Helvetica; font-size: 8pt; color: #000; }
+  p { margin: 0; padding: 0; line-height: 1.25; }
+  h1 { font-size: 11pt; font-weight: bold; margin: 0 0 3pt 0; }
+  .intro { font-size: 9pt; margin-bottom: 12pt; }
+  table { width: 100%; }
+  table.cadre { margin-bottom: 9pt; }
+  td.bandeau { background-color: #000; color: #fff; border: 1px solid #000; padding: 2pt 3pt 0 3pt; }
+  td.corps { border: 1px solid #000; padding: 2pt 3pt 1pt 3pt; }
+  .valeur { font-weight: bold; }
+  .surligne { background-color: #ffff00; }
+  .texte p { text-align: justify; }
+  .espace { margin-top: 9pt; }
+  .grand-espace { margin-top: 16pt; }
+  .gras { font-weight: bold; }
+  .retrait { margin-left: 18pt; }
+  td.libelle { width: 48%; padding: 0 0 0 18pt; vertical-align: top; }
+  td.contact { padding: 0; vertical-align: top; }
+  table.pces { margin-top: 3pt; }
+  table.pces td { padding: 1pt 0 0 18pt; font-weight: bold; }
+  table.signature { margin-top: 12pt; }
+  table.signature td.bandeau { font-size: 10pt; text-align: center; padding: 3pt 3pt 1pt 3pt; }
+  table.signature td.corps { font-size: 10pt; height: 62pt; vertical-align: top; padding: 6pt; }
+  table.signature td.vide { width: 8%; }
+  table.signature p { margin-bottom: 8pt; }
+  table.trace { margin-top: 16pt; }
+  table.trace td.cle { width: 32%; padding: 1pt 0; vertical-align: top; }
+  table.trace td.val { padding: 1pt 0; vertical-align: top; font-weight: bold; }
+  #pied { text-align: right; font-size: 8pt; }
+</style>
+</head>
+<body>
+
+<div id="pied">Document généré le {{ genere_le }} – <pdf:pagenumber />/<pdf:pagecount /></div>
+
+<h1>FORMULAIRE DE CONSENTEMENT TYPE – GRDF ADICT</h1>
+<p class="intro">Je soussigné :</p>
+
+<table class="cadre">
+  <tr><td class="bandeau">A - CLIENT TITULAIRE DU CONTRAT D’ACCES AU RESEAU (particulier) – Ne remplir que le cadre A ou B</td></tr>
+  <tr><td class="corps">
+    <p>Sans objet : le titulaire est une personne morale (cadre B).</p>
+  </td></tr>
+</table>
+
+<table class="cadre">
+  <tr><td class="bandeau">B - CLIENT TITULAIRE DU CONTRAT D’ACCES AU RESEAU (professionnel ou collectivité) – Ne remplir que le cadre A ou B</td></tr>
+  <tr><td class="corps">
+    <p>Dénomination sociale : {{ champ(titulaire.raison_sociale) }}</p>
+    <p>Courriel : {{ champ(titulaire.courriel) }}</p>
+    {% if titulaire.telephone -%}
+    <p>Téléphone : {{ champ(titulaire.telephone) }}</p>
+    {%- endif %}
+  </td></tr>
+</table>
+
+<table class="cadre">
+  <tr><td class="bandeau">C - IDENTIFICATION DU TIERS (personne morale)</td></tr>
+  <tr><td class="corps">
+    <p>Type de structure / Forme juridique : {{ champ(tiers.forme_juridique) }}</p>
+    <p>Dénomination sociale : {{ champ(tiers.denomination_sociale) }}</p>
+    <p>Nom commercial (si différent de la dénomination sociale) : {{ champ(tiers.nom_commercial) }}</p>
+    <p>N° d’identification (RCS ou SIREN) : {{ champ(tiers.identifiant) }}</p>
+    <p>Adresse : {{ champ(tiers.adresse) }}</p>
+    <p>Code Postal : {{ champ(tiers.code_postal) }}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Commune : {{ champ(tiers.commune) }}</p>
+  </td></tr>
+</table>
+
+<div class="texte">
+  <p>En signant ce document, vous déclarez être le titulaire du contrat d’accès au réseau de gaz du ou des PCE(s) mentionné(s) ci-dessous et vous autorisez GRDF, Société Anonyme au capital social de 1 835 695 000 euros, dont le siège social est situé 6, rue Condorcet 75009 PARIS immatriculée au Registre du Commerce et des Sociétés de Paris sous le numéro 444 786 511, à :</p>
+  <p class="retrait">- Utiliser votre courriel indiqué ci-dessus (B) afin que vous soyez informé de la demande d’accès à vos données par un tiers autorisé, que vous la confirmiez et que vous ayez la possibilité d’y mettre fin ;</p>
+  <p class="retrait">- Communiquer directement au Tiers Autorisé ci-dessus désigné (C), et le cas échéant à ses représentants, les données suivantes via le Service GRDF ADICT, pour les besoins du service du Tiers Autorisé.</p>
+
+  <p class="gras grand-espace">Ce consentement est applicable pour les données suivantes :</p>
+  <p class="espace">{{ case(donnees.publiees) }}&nbsp;<b>Les données publiées</b> (données transmises à mon fournisseur d’énergie pour la facturation)</p>
+  <p class="espace">{{ case(donnees.informatives) }}&nbsp;<b>Les données informatives journalières</b> (si disponibles)</p>
+  <p class="espace">{{ case(donnees.contractuelles) }}&nbsp;<b>Les données contractuelles</b> (données relatives au contrat avec mon fournisseur)</p>
+  <p class="espace">{{ case(donnees.techniques) }}&nbsp;<b>Les données techniques</b> (données relatives aux détails techniques de mon compteur)</p>
+
+  <p class="gras grand-espace">Les données publiées et/ou informatives accessibles dans le cadre de ce consentement sont comprises dans la période ci-dessous :</p>
+  <p class="espace">du {{ champ(periode.debut, "_ _ / _ _ / _ _ _ _") }} (au plus tôt la date de mise en service) au {{ champ(periode.fin, "_ _ / _ _ / _ _ _ _") }} (au plus tard la date de fin de ce consentement)</p>
+
+  <p class="gras grand-espace">Les données contractuelles et/ou techniques seront quant à elles accessibles uniquement sur la période de validité de ce consentement.</p>
+</div>
+
+<pdf:nextpage />
+
+<div class="texte">
+  <p class="gras">N° PCE concerné(s) ainsi que son (leur) code postal :</p>
+  <table class="pces">
+    {% for pce in pces -%}
+    <tr><td>{{ pce.numero }} / CP : {{ pce.code_postal or "non renseigné" }}</td></tr>
+    {% endfor -%}
+  </table>
+  {% if pces_ajoutes -%}
+  <p class="gras espace">PCE ajouté(s) en cours de validité du consentement, avec leur date de déclaration à GRDF :</p>
+  <table class="pces">
+    {% for pce in pces_ajoutes -%}
+    <tr><td>{{ pce.numero }} / CP : {{ pce.code_postal or "non renseigné" }} – déclaré le {{ pce.declare_le }}</td></tr>
+    {% endfor -%}
+  </table>
+  {%- endif %}
+
+  <p class="gras grand-espace">Date de fin du consentement : {{ champ(date_fin, "_ _ / _ _ / _ _ _ _") }}</p>
+
+  <p class="espace">D’autre part, vous disposez d’un droit de révocation auprès du Tiers Autorisé ou de GRDF. En particulier, GRDF met à votre disposition, à tout moment, la possibilité de consulter et/ou de révoquer l’ensemble des accès aux Tiers Autorisés à vos données via le lien transmis par mail lors de la demande d’accès aux Données du Tiers Autorisé ou via l’onglet « Données consultées » de votre espace GRDF en ligne.</p>
+
+  <p class="espace">Conformément aux dispositions de la loi n°78-17 du 6 janvier 1978 modifiée relative à l’informatique, aux fichiers et aux libertés, Vous disposez notamment d’un droit d’accès, de rectification, d’opposition pour motifs légitimes et de suppression sur les données à caractère personnel vous concernant. Veuillez adresser à votre demande une copie de votre pièce d’identité pour attester que vous êtes bien la personne concernée par les données à caractère personnel en question.</p>
+
+  <p class="espace">Pour exercer ce droit et lorsque votre demande concerne des données détenues en tout ou partie par GRDF, vous pouvez écrire :</p>
+  <table>
+    <tr>
+      <td class="libelle">- Soit par courrier postal à l’adresse suivante :</td>
+      <td class="contact">GRDF service client – Correspondant Informatique et Libertés<br />TSA 85101 27091 EVREUX CEDEX</td>
+    </tr>
+    <tr>
+      <td class="libelle">- Soit par courrier électronique à l’adresse suivante :</td>
+      <td class="contact"><u>protectiondesdonnees@grdf.fr</u></td>
+    </tr>
+  </table>
+
+  <p class="espace">Pour exercer ce droit et lorsque votre demande concerne des données détenues en tout ou partie par le Tiers Autorisé, vous pouvez écrire :</p>
+  <table>
+    <tr>
+      <td class="libelle">- Soit par courrier postal à l’adresse suivante :</td>
+      <td class="contact">{{ tiers.contact_postal }}</td>
+    </tr>
+    <tr>
+      <td class="libelle">- Soit par courrier électronique à l’adresse suivante :</td>
+      <td class="contact"><u>{{ tiers.contact_courriel }}</u></td>
+    </tr>
+  </table>
+</div>
+
+<table class="signature">
+  <tr>
+    <td class="bandeau">Date</td>
+    <td class="vide"></td>
+    <td class="bandeau">Signature + Cachet (s’il s’agit d’un professionnel ou d’une entreprise)</td>
+  </tr>
+  <tr>
+    <td class="corps">
+      <p>Fait par voie électronique</p>
+      <p>Le : {{ champ(accepte_le_date) }}</p>
+    </td>
+    <td class="vide"></td>
+    <td class="corps">Consentement recueilli par voie électronique par {{ signataire.prenom }} {{ signataire.nom }} le {{ accepte_le_date }} à {{ accepte_le_heure }}</td>
+  </tr>
+</table>
+
+<table class="trace">
+  <tr><td class="bandeau" colspan="2">TRACE DU CONSENTEMENT ELECTRONIQUE</td></tr>
+  <tr><td class="corps" colspan="2">
+    <table>
+      <tr><td class="cle">Signataire :</td><td class="val">{{ signataire.prenom }} {{ signataire.nom }} ({{ signataire.email }})</td></tr>
+      <tr><td class="cle">Date et heure d’acceptation :</td><td class="val">{{ accepte_le_date }} à {{ accepte_le_heure }} (heure de Paris)</td></tr>
+      <tr><td class="cle">Adresse IP :</td><td class="val">{{ ip or "non renseignée" }}</td></tr>
+      <tr><td class="cle">Navigateur :</td><td class="val">{{ user_agent or "non renseigné" }}</td></tr>
+      {% for champ_coche in champs -%}
+      <tr><td class="cle">Case cochée :</td><td class="val">{{ case(champ_coche.coche) }}&nbsp;{{ champ_coche.libelle }}</td></tr>
+      {% endfor -%}
+      <tr><td class="cle">Version du texte accepté :</td><td class="val">{{ texte_version }}</td></tr>
+      <tr><td class="cle">Validité du consentement :</td><td class="val">du {{ date_debut or "non renseigné" }} au {{ date_fin or "non renseigné" }}</td></tr>
+    </table>
+  </td></tr>
+</table>
+
+</body>
+</html>

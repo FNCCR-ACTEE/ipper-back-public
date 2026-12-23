@@ -1,0 +1,45 @@
+# Seed data for the `consentement_collecte` table.
+#
+# Covers the three OPs defined in organisme_public.yaml:
+#   - Vincennes (219400801): active Enedis + active GRDF (coexistence)
+#   - Malakoff  (219200466): active Enedis only
+#   - Ile-de-France (237500079): revoked Enedis (historical audit row)
+#
+# `granted_by_id` / `revoked_by_id` / `revoke_requested_by_id` are left null
+# because YAML fixtures cannot reference user UUIDs generated at insert time
+# by load_users.py. The columns are ON DELETE SET NULL, so null is a valid
+# semantic for a local seed (no audit trail required).
+
+objects:
+  - model: app.models.consentement_collecte.ConsentementCollecte
+    data:
+      id: 11111111-1111-4111-8111-111111111111
+      op_id: "219400801"
+      provider: enedis
+      status: active
+      granted_at: 2026-05-01 10:00:00+00:00
+
+  - model: app.models.consentement_collecte.ConsentementCollecte
+    data:
+      id: 22222222-2222-4222-8222-222222222222
+      op_id: "219400801"
+      provider: grdf
+      status: active
+      granted_at: 2026-05-02 10:00:00+00:00
+
+  - model: app.models.consentement_collecte.ConsentementCollecte
+    data:
+      id: 33333333-3333-4333-8333-333333333333
+      op_id: "219200466"
+      provider: enedis
+      status: active
+      granted_at: 2026-04-15 09:30:00+00:00
+
+  - model: app.models.consentement_collecte.ConsentementCollecte
+    data:
+      id: 44444444-4444-4444-8444-444444444444
+      op_id: "237500079"
+      provider: enedis
+      status: revoked
+      granted_at: 2026-04-01 10:00:00+00:00
+      revoked_at: 2026-04-20 14:00:00+00:00

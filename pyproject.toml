@@ -1,0 +1,263 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Backend IPPER"
+license = "MIT"
+authors = [
+    {name = "IPPER team", email = "ipper@fnccr.asso.fr"}
+]
+requires-python = ">=3.14,<3.15"
+dependencies = [
+    "fastapi==0.165.0",
+    "email-validator>=2.3.0",
+    "python-multipart>=0.0.31",
+    "uvicorn[standard]==0.58.0",
+    "geoalchemy2==0.21.0",
+    "shapely==2.2.0",
+    "pyproj==3.8.0",
+    "colorlog==6.12.0",
+    "pydantic-core==2.50.5",
+    "pydantic-settings>=2.16.4",
+    "gunicorn>=27.0.1",
+    "uvicorn-worker>=0.4.0",
+    "alembic==1.20.1",
+    "httpx>=0.28.1",
+    "pyjwt[crypto]>=2.15.1",
+    "authlib>=1.9.11",
+    "pyyaml==6.0.4",
+    "user-agents>=2.2.0",
+    "psycopg[binary]==3.3.10",
+    "openpyxl==3.1.5",
+    "greenlet==3.5.6",
+    "graphviz>=0.20",
+    "opentelemetry-instrumentation-fastapi==0.65b0",
+    "opentelemetry-instrumentation-sqlalchemy==0.65b0",
+    "opentelemetry-instrumentation-httpx==0.65b0",
+    "opentelemetry-instrumentation-requests==0.65b0",
+    "opentelemetry-distro>=0.65b0",
+    "opentelemetry-exporter-otlp-proto-http>=1.38.0",
+    "sentry-sdk>=3.0.1",
+    "sqlglot>=30.27.0",
+    "zeep[async]>=4.3.3",
+    "procrastinate==3.10.0",
+    "sqlalchemy>=2.1.9",
+    "pydantic>=2.14.0b2",
+    "starlette>=1.10.0",
+    "click>=8.5.0",
+    "lxml>=6.2.1",
+    "fastmcp==4.1.6",
+    "mcp==2.3.0",
+    "joserfc>=1.8.0",
+    "py-key-value-aio==0.4.6",
+    "cryptography>=51.0.1",
+    "xhtml2pdf>=0.2.29",
+    "jinja2>=3.1.6",
+    "aioboto3>=15.5.0",
+    "aiobotocore>=2.25.1",
+    "botocore>=1.40.61",
+    "polars>=2.2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.5",
+    "prek>=0.6.1",
+    "pytest-cov>=7.1.0",
+    "pytest-asyncio>=1.5.0",
+    "pytest-mock>=3.17.0",
+    "faker>=40.69.0",
+    "ty>=0.0.95",
+    "types-shapely>=2.2.0.20261204",
+    "factory-boy>=3.3.3",
+    "bandit>=1.9.4",
+    "pytest-github-actions-annotate-failures>=0.4.3",
+    "vulture>=2.16",
+    "deptry>=0.25.1",
+    "pytest-xdist>=3.8.0",
+    "pypdf>=7.4.0",
+]
+
+# Pas de build-system nécessaire pour une application (pas un package)
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+addopts = "-n auto --exclude-warning-annotations"
+
+[tool.ruff]
+# Important: these settings should be aligned with other configuration files (.vscode/settings.json, .gitattributes, .editorconfig, etc.)
+
+# Same as Black.
+line-length = 88
+indent-width = 4
+
+exclude = [".venv", "alembic", "tests/data", "scripts"]
+show-fixes = true
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "lf"
+
+[tool.ruff.lint]
+extend-select = [
+    "A", # prevent using keywords that clobber python builtins
+    "F", # pyflakes
+    "I", # isort
+    "N", # pep8-naming (N801-N817)
+    "ERA", # commented-out code (dead code detection, with ipper-check-dead-code)
+]
+ignore = [
+    "B008",  # Incompatible with FastAPI dependency injection system
+    "SIM117",  # Too many false positives
+    "BLE001",  # allow "except Exception:"
+]
+fixable = ["ALL"]
+
+# Ignore false positives for naming conventions
+[tool.ruff.lint.per-file-ignores]
+"app/core/settings.py" = ["N805"]  # @field_validator uses cls (Pydantic convention)
+"app/enums/*.py" = ["N815"]  # Scientific notation in enums (kWh, etc.)
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-single-line = false
+force-sort-within-sections = true
+forced-separate = ["tests"]
+force-wrap-aliases = true
+lines-after-imports = 2
+order-by-type = true
+
+[tool.ruff.lint.flake8-bandit]
+check-typed-exception = false # a changer a true
+
+# Dead code detection, run by the ipper-check-dead-code hook
+# (scripts/hooks/check_dead_code.py, GUIDELINES.md § 12). The hook only reports
+# unused classes, functions, methods, properties and imports: the "variable" and
+# "attribute" kinds are Pydantic fields, SQLAlchemy columns and enum members,
+# serialised by name and never read through an attribute access.
+[tool.vulture]
+paths = ["app", "tests", "scripts"]
+exclude = ["app/migrations/", "tests/data/"]
+min_confidence = 60
+# Callbacks registered by a decorator and never called by name.
+ignore_decorators = [
+    "@*.get", "@*.post", "@*.put", "@*.patch", "@*.delete",  # FastAPI routes
+    "@*.exception_handler", "@*.middleware",                 # FastAPI app hooks
+    "@*.task", "@*.periodic",                                # Procrastinate tasks
+    "@*.command", "@*.group", "@click.*",                    # click CLI
+    "@*.listens_for",                                        # SQLAlchemy events
+    "@model_validator", "@field_validator",                  # Pydantic validators
+    "@model_serializer", "@field_serializer", "@computed_field",  # Pydantic serialisers
+    "@hybrid_property",                                      # SQLAlchemy hybrids
+    "@*.fixture", "@pytest.fixture", "@pytest.mark.*",       # pytest
+    "@*.tool", "@*.resource", "@*.prompt",                   # FastMCP components (app/mcp)
+]
+# Whitelist of the names used dynamically (by a framework or by name as a
+# string). One comment per entry: say who calls it.
+ignore_names = [
+    "Meta",  # factory_boy inner configuration class
+    "ingress",  # zeep Plugin interface (app/integrations/enedis/client.py)
+    "dispatch",  # Starlette BaseHTTPMiddleware interface (app/middlewares)
+    "verify_token",  # FastMCP TokenVerifier interface (app/mcp/auth.py)
+    "_prepare_scopes_for_upstream_refresh", "_extract_upstream_claims",  # FastMCP OAuthProxy hooks (app/mcp/oauth.py)
+    "_put_managed_entry", "_delete_managed_entry", "_get_collection_keys",  # py-key-value-aio BaseStore interface (app/mcp/oauth_store.py)
+    "on_call_tool", "on_list_tools",  # FastMCP Middleware interface (app/mcp/middleware.py)
+    "capture_envelope", "is_healthy",  # sentry transport stub (tests/unit/core)
+    "readable", "readinto",  # io.RawIOBase interface (scripts/dju/rapprochement_station.py)
+]
+
+# Dependency hygiene, run by the ipper-check-deps hook (GUIDELINES.md § 12):
+# DEP001 imported but not declared, DEP002 declared but never imported,
+# DEP003 transitive import, DEP004 dev dependency imported by the application.
+[tool.deptry]
+# The [dependency-groups] dev group is development tooling (PEP 735, detected by
+# deptry). tests/ and scripts/hooks/ import it and are not application code.
+exclude = ["\\.venv", "\\.git", "tests", "scripts/hooks", "app/db/backups"]
+
+[tool.deptry.package_module_name_map]
+pyyaml = "yaml"
+py-key-value-aio = "key_value"
+
+[tool.deptry.per_rule_ignores]
+# Declared on purpose without being imported: started from the command line
+# (docker-compose, deployment/entrypoint.sh) or required at runtime by a library.
+DEP002 = [
+    "colorlog",  # loaded by name from app/config/logging.conf (ColoredFormatter)
+    "uvicorn",  # ASGI server
+    "gunicorn",  # process manager of the deployed image
+    "uvicorn-worker",  # worker_class loaded by name in deployment/gunicorn_conf.py
+    "greenlet",  # SQLAlchemy asyncio runtime requirement
+    "email-validator",  # imported by pydantic for the EmailStr fields
+    "python-multipart",  # imported by FastAPI for the UploadFile and Form parameters
+    "opentelemetry-distro",  # opentelemetry-instrument CLI (entrypoint)
+    "opentelemetry-exporter-otlp-proto-http",  # exporter selected by env vars
+    "opentelemetry-instrumentation-fastapi",  # auto-instrumentation
+    "opentelemetry-instrumentation-sqlalchemy",  # auto-instrumentation
+    "opentelemetry-instrumentation-httpx",  # auto-instrumentation
+    "opentelemetry-instrumentation-requests",  # auto-instrumentation
+    "polars",  # dataframe engine of the address sync services (see app/services)
+]
+
+# Bandit Configuration
+[tool.bandit]
+
+exclude_dirs = ["tests", "app/config", "app/db/backups", "app/migrations"]
+skips = [
+    "B101",  # assert_used_test
+    "B105",  # hardcoded_password_string
+    "B601",  # shell_injection_process
+    "B608",  # hardcoded_sql_expressions
+    "B404",  # import_subprocess (app.cli.deploy_db shells out to the pinned
+             # psql client with argv built from trusted settings, no shell)
+    "B603"   # subprocess_without_shell_equals_true (same rationale)
+]
+
+severity = "medium"
+
+# Alembic Configuration
+[tool.alembic]
+# path to migration scripts
+script_location = "%(here)s/app/migrations"
+
+# template used to generate migration file names with date and time
+file_template = "%%(year)d_%%(month).2d_%%(day).2d_%%(hour).2d%%(minute).2d_%%(slug)s"
+
+# additional paths to be prepended to sys.path
+prepend_sys_path = ["."]
+
+# path separator for prepend_sys_path
+path_separator = "os"
+
+# timezone to use when rendering the date within the migration file
+timezone = "Europe/Paris"
+
+# Post-write hooks for automatic formatting
+[[tool.alembic.post_write_hooks]]
+name = "ruff_format"
+type = "exec"
+executable = "uv"
+options = "run ruff format REVISION_SCRIPT_FILENAME"
+
+[[tool.alembic.post_write_hooks]]
+name = "ruff_check"
+type = "exec"
+executable = "uv"
+options = "run ruff check --fix REVISION_SCRIPT_FILENAME"
+
+# ty type checker configuration
+[tool.ty.src]
+include = ["app"]
+exclude = [
+    ".venv",
+    "migrations/versions",
+    "fixtures"
+]
+
+[tool.ty.rules]
+# Start lenient, tighten progressively
+unresolved-import = "warn"
+unresolved-attribute = "warn"
+deprecated = "warn"

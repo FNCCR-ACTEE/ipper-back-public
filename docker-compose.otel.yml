@@ -1,0 +1,14 @@
+# Single observability stack per machine (fixed ports 3000/4317/4318): not
+# part of the per-worktree port offset scheme.
+services:
+  otel-lgtm:
+    image: docker.io/grafana/otel-lgtm
+    container_name: ${COMPOSE_PROJECT_NAME:-ipper}-otel-lgtm
+    ports:
+      - "3000:3000"
+      - "4317:4317"
+      - "4318:4318"
+    environment:
+      GF_PATHS_DATA: /data/grafana
+    volumes:
+      - "./otel-data:/data"

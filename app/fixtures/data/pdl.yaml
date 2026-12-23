@@ -1,0 +1,394 @@
+objects:
+  - model: app.models.pdl.PDLElectricite
+    data:
+      id: b312eed1-555b-4d85-b213-8c4ea3eaf90e
+      type_energie: electricite
+      op_id: "219400801"
+      pdl_identifier: "12345678901234"
+      custom_identifier: PDL_00007
+      mandat_status: pending
+      position: POINT(2.4505686 48.846625099999976)
+      description: "PDL Electricite"
+      identifiant_contrat: "00000001"
+      fournisseur: "Enedis"
+      date_debut_contrat: "2025-01-01"
+      date_fin_contrat: "2025-12-31"
+      unit: "kwh"
+      marque_modele: "Linky"
+      date_mise_en_service: "2025-02-01"
+      tarif: C1
+      puissance_souscrite: 9
+      est_communicant: true
+      distributeur: enedis
+  # Enedis mock scenarios (mesures by 2-digit PRM suffix, see
+  # app/integrations/enedis/mock/pdl_mock_reference.csv). ``distributeur`` is
+  # set directly: the YAML loader upserts rows without the creation hook.
+  - model: app.models.pdl.PDLElectricite
+    data:
+      id: 0e0e0000-0000-4000-8000-000000000100
+      type_energie: electricite
+      op_id: "219400801"
+      pdl_identifier: "12345678901200"
+      custom_identifier: PDL_ENEDIS_00_DENSE
+      mandat_status: pending
+      position: POINT(2.4310 48.8470)
+      description: "PDL Electricite mock 00 - historique complet (nature B)"
+      fournisseur: "EDF"
+      unit: "kwh"
+      marque_modele: "Linky"
+      tarif: C5
+      puissance_souscrite: 9
+      est_communicant: true
+      distributeur: enedis
+  - model: app.models.pdl.PDLElectricite
+    data:
+      id: 0e0e0000-0000-4000-8000-000000000111
+      type_energie: electricite
+      op_id: "219400801"
+      pdl_identifier: "12345678901211"
+      custom_identifier: PDL_ENEDIS_11_INCOMPLET
+      mandat_status: pending
+      position: POINT(2.4315 48.8472)
+      description: "PDL Electricite mock 11 - premier mois incomplet ignore (5 derniers jours absents), DTC sans accord client"
+      fournisseur: "EDF"
+      unit: "kwh"
+      marque_modele: "Linky"
+      tarif: C5
+      puissance_souscrite: 9
+      est_communicant: true
+      distributeur: enedis
+  - model: app.models.pdl.PDLElectricite
+    data:
+      id: 0e0e0000-0000-4000-8000-000000000166
+      type_energie: electricite
+      op_id: "219400801"
+      pdl_identifier: "12345678901266"
+      custom_identifier: PDL_ENEDIS_66_ESTIME
+      mandat_status: pending
+      position: POINT(2.4320 48.8475)
+      description: "PDL Electricite mock 66 - mois d'indice 9 a 11 estimes (nature E)"
+      fournisseur: "EDF"
+      unit: "kwh"
+      marque_modele: "Linky"
+      tarif: C5
+      puissance_souscrite: 12
+      est_communicant: true
+      distributeur: enedis
+  - model: app.models.pdl.PDLElectricite
+    data:
+      id: 0e0e0000-0000-4000-8000-000000000199
+      type_energie: electricite
+      op_id: "219400801"
+      pdl_identifier: "12345678901299"
+      custom_identifier: PDL_ENEDIS_99_TROUS
+      mandat_status: pending
+      position: POINT(2.4330 48.8480)
+      description: "PDL Electricite mock 99 - mois manquants et mois partiels ignores ; DTC 99 = C4 Lyon releve sur site (non est_communicant une fois le parser PR 324 merge)"
+      fournisseur: "EDF"
+      unit: "kwh"
+      marque_modele: "Linky"
+      tarif: C5
+      puissance_souscrite: 6
+      est_communicant: true
+      distributeur: enedis
+  - model: app.models.pdl.PDLElectricite
+    data:
+      id: 0e0e0000-0000-4000-8000-000000000177
+      type_energie: electricite
+      op_id: "219400801"
+      pdl_identifier: "12345678901277"
+      custom_identifier: PDL_ENEDIS_77_REFUS
+      mandat_status: pending
+      position: POINT(2.4340 48.8485)
+      description: "PDL Electricite mock 77 - consultation refusee (SGT4G2), rejet definitif"
+      fournisseur: "EDF"
+      unit: "kwh"
+      marque_modele: "Linky"
+      tarif: C5
+      puissance_souscrite: 9
+      est_communicant: true
+      distributeur: enedis
+  - model: app.models.pdl.PDLElectricite
+    data:
+      id: 0e0e0000-0000-4000-8000-000000000188
+      type_energie: electricite
+      op_id: "219400801"
+      pdl_identifier: "12345678901288"
+      custom_identifier: PDL_ENEDIS_88_PROFONDEUR
+      mandat_status: pending
+      position: POINT(2.4350 48.8490)
+      description: "PDL Electricite mock 88 - profondeur d'historique depassee (SGT4L8)"
+      fournisseur: "EDF"
+      unit: "kwh"
+      marque_modele: "Linky"
+      tarif: C5
+      puissance_souscrite: 9
+      est_communicant: true
+      distributeur: enedis
+  - model: app.models.pdl.PDLElectricite
+    data:
+      id: 0e0e0000-0000-4000-8000-000000000144
+      type_energie: electricite
+      op_id: "219400801"
+      pdl_identifier: "12345678901244"
+      custom_identifier: PDL_ENEDIS_44_TIMEOUT
+      mandat_status: pending
+      position: POINT(2.4360 48.8495)
+      description: "PDL Electricite mock 44 - timeout SGE, job rejoue avec backoff puis en echec"
+      fournisseur: "EDF"
+      unit: "kwh"
+      marque_modele: "Linky"
+      tarif: C5
+      puissance_souscrite: 9
+      est_communicant: true
+      distributeur: enedis
+  - model: app.models.pdl.PDLElectricite
+    data:
+      id: 0e0e0000-0000-4000-8000-000000000133
+      type_energie: electricite
+      op_id: "219400801"
+      pdl_identifier: "12345678901233"
+      custom_identifier: PDL_ENEDIS_33_INCONNU
+      mandat_status: pending
+      position: POINT(2.4370 48.8500)
+      description: "PDL Electricite mock 33 - point inconnu chez Enedis, jamais synchronise (distributeur null)"
+      fournisseur: "EDF"
+      unit: "kwh"
+      marque_modele: "Linky"
+      tarif: C5
+      puissance_souscrite: 9
+      est_communicant: true
+      distributeur: null
+  - model: app.models.pdl.PDLGazNaturel
+    data:
+      id: 2f272dd9-9fd8-4390-8c60-997c0891a532
+      type_energie: gaz_naturel
+      op_id: "219400801"
+      pdl_identifier: "12345678901235"
+      custom_identifier: PDL_00008
+      mandat_status: pending
+      position: POINT(2.4505686 48.846625099999976)
+      description: "PDL Gaz Naturel"
+      identifiant_contrat: "00000001"
+      fournisseur: "Engie"
+      date_debut_contrat: "2025-01-01"
+      date_fin_contrat: "2025-12-31"
+      unit: "kwh"
+      marque_modele: "Autre"
+      date_mise_en_service: "2025-02-01"
+      consommation_annuelle_reference: 5000
+      profil_consommation: P011
+      option_tarifaire: T1
+      est_communicant: false
+  - model: app.models.pdl.PDLRCURFU
+    data:
+      id: ebccc5ab-abc2-45ca-a548-b472e2d69e70
+      type_energie: rcu
+      op_id: "219400801"
+      pdl_identifier: CCC123456789PRM
+      custom_identifier: PDL_00009
+      mandat_status: pending
+      position: POINT(2.4505686 48.846625099999976)
+      description: "PDL RCU"
+      identifiant_contrat: "00000001"
+      fournisseur: "CPCU"
+      date_debut_contrat: "2025-01-01"
+      date_fin_contrat: "2025-12-31"
+      unit: "kwh"
+      marque_modele: "Autre"
+      date_mise_en_service: "2025-02-01"
+      puissance_souscrite: 5000
+      prestataire_reseau: "CPCU Paris"
+      sous_station_associee: "Paris 7"
+  - model: app.models.pdl.PDLRCURFU
+    data:
+      id: cadb204d-5fd3-4c0c-b776-a1579e37e732
+      type_energie: rfu
+      op_id: "219400801"
+      pdl_identifier: DDD123456789PRM
+      custom_identifier: PDL_00010
+      mandat_status: pending
+      position: POINT(2.4505686 48.846625099999976)
+      description: "PDL RFU"
+      identifiant_contrat: "00000001"
+      fournisseur: "CPCU"
+      date_debut_contrat: "2025-01-01"
+      date_fin_contrat: "2025-12-31"
+      unit: "kwh"
+      marque_modele: "Autre"
+      date_mise_en_service: "2025-02-01"
+      puissance_souscrite: 5000
+      prestataire_reseau: "CPCU Paris"
+      sous_station_associee: "Paris 7"
+  - model: app.models.pdl.PDLOffNetwork
+    data:
+      id: 9b5b6337-e349-41d5-8c17-5a1012ae8625
+      type_energie: plaquettes_industrie
+      op_id: "219400801"
+      pdl_identifier: PDL_PLAQUETTES_INDUSTRIE
+      custom_identifier: PDL_00011
+      mandat_status: pending
+      position: POINT(2.4505686 48.846625099999976)
+      description: "PDL Plaquettes Industrie"
+      identifiant_contrat: "00000001"
+      fournisseur: "Autre"
+      date_debut_contrat: "2025-01-01"
+      date_fin_contrat: "2025-12-31"
+      unit: "kg"
+      volume_de_stockage: 5000
+  - model: app.models.pdl.PDLOffNetwork
+    data:
+      id: f679d911-6c73-44b1-a510-e5b48e9daa54
+      type_energie: plaquettes_forestieres
+      op_id: "219400801"
+      pdl_identifier: PDL_PLAQUETTES_FORESTIERES
+      custom_identifier: PDL_00012
+      mandat_status: pending
+      position: POINT(2.4505686 48.846625099999976)
+      description: "PDL Plaquettes Forestieres"
+      identifiant_contrat: "00000001"
+      fournisseur: "Autre"
+      date_debut_contrat: "2025-01-01"
+      date_fin_contrat: "2025-12-31"
+      unit: "kg"
+      volume_de_stockage: 5000
+  - model: app.models.pdl.PDLOffNetwork
+    data:
+      id: 9d8d4a26-f3ea-42b8-a41c-7117bf41787e
+      type_energie: pellets
+      op_id: "219400801"
+      pdl_identifier: PDL_PELLETS
+      custom_identifier: PDL_00013
+      mandat_status: pending
+      position: POINT(2.4505686 48.846625099999976)
+      description: "PDL Pellets"
+      identifiant_contrat: "00000001"
+      fournisseur: "Autre"
+      date_debut_contrat: "2025-01-01"
+      date_fin_contrat: "2025-12-31"
+      unit: "kg"
+      volume_de_stockage: 5000
+  - model: app.models.pdl.PDLOffNetwork
+    data:
+      id: a94eb47a-3d05-4098-9247-b8991916f481
+      type_energie: bois_buches
+      op_id: "219400801"
+      pdl_identifier: PDL_BOIS_BUCHES
+      custom_identifier: PDL_00014
+      mandat_status: pending
+      position: POINT(2.4505686 48.846625099999976)
+      description: "PDL Bois Bûches"
+      identifiant_contrat: "00000001"
+      fournisseur: "Autre"
+      date_debut_contrat: "2025-01-01"
+      date_fin_contrat: "2025-12-31"
+      unit: "stere"
+      volume_de_stockage: 5000
+  - model: app.models.pdl.PDLOffNetwork
+    data:
+      id: cdf97d67-a3eb-4388-8f72-f6c103009ba0
+      type_energie: gaz_naturel_liquefie
+      op_id: "219400801"
+      pdl_identifier: PDL_GAZ_NATUREL_LIQUEFIE
+      custom_identifier: PDL_00015
+      mandat_status: pending
+      position: POINT(2.4505686 48.846625099999976)
+      description: "PDL Gaz Naturel Liquéfié"
+      identifiant_contrat: "00000001"
+      fournisseur: "Autre"
+      date_debut_contrat: "2025-01-01"
+      date_fin_contrat: "2025-12-31"
+      unit: "kg"
+      volume_de_stockage: 5000
+  - model: app.models.pdl.PDLOffNetwork
+    data:
+      id: 7c112085-e639-41df-a28d-c08f10d44576
+      type_energie: propane
+      op_id: "219400801"
+      pdl_identifier: PDL_PROPANE
+      custom_identifier: PDL_00016
+      mandat_status: pending
+      position: POINT(2.4505686 48.846625099999976)
+      description: "PDL Propane"
+      identifiant_contrat: "00000001"
+      fournisseur: "Autre"
+      date_debut_contrat: "2025-01-01"
+      date_fin_contrat: "2025-12-31"
+      unit: "m3"
+      volume_de_stockage: 5000
+  - model: app.models.pdl.PDLOffNetwork
+    data:
+      id: 45b588a2-1004-422c-a976-7279c8187378
+      type_energie: butane
+      op_id: "219400801"
+      pdl_identifier: PDL_BUTANE
+      custom_identifier: PDL_00017
+      mandat_status: pending
+      position: POINT(2.4505686 48.846625099999976)
+      description: "PDL Butane"
+      identifiant_contrat: "00000001"
+      fournisseur: "Autre"
+      date_debut_contrat: "2025-01-01"
+      date_fin_contrat: "2025-12-31"
+      unit: "kg"
+      volume_de_stockage: 5000
+  - model: app.models.pdl.PDLOffNetwork
+    data:
+      id: f5a44fad-37ab-4dee-a930-22557bdf76a4
+      type_energie: fioul_domestique
+      op_id: "219400801"
+      pdl_identifier: PDL_FIOUL_DOMESTIQUE
+      custom_identifier: PDL_00018
+      mandat_status: pending
+      position: POINT(2.4505686 48.846625099999976)
+      description: "PDL Fioul Domestique"
+      identifiant_contrat: "00000001"
+      fournisseur: "Autre"
+      date_debut_contrat: "2025-01-01"
+      date_fin_contrat: "2025-12-31"
+      unit: "litre"
+      volume_de_stockage: 5000
+  - model: app.models.pdl.PDLOffNetwork
+    data:
+      id: fa5e6412-effd-4c23-b991-2cc7791199a4
+      type_energie: charbon_agglomeres_briquettes
+      op_id: "219400801"
+      pdl_identifier: PDL_CHARBON_AGGLOMERES_BRIQUETTES
+      custom_identifier: PDL_00019
+      mandat_status: pending
+      position: POINT(2.4505686 48.846625099999976)
+      description: "PDL Charbon Agglomérés Briquettes"
+      identifiant_contrat: "00000001"
+      fournisseur: "Autre"
+      date_debut_contrat: "2025-01-01"
+      date_fin_contrat: "2025-12-31"
+      unit: "kwh"
+      volume_de_stockage:
+  - model: app.models.pdl.PDLOffNetwork
+    data:
+      id: 95fb3cea-1276-4054-b019-0d56d32dc9ff
+      type_energie: autres_combustibles_fossiles
+      op_id: "219400801"
+      pdl_identifier: PDL_AUTRES_COMBUSTIBLES_FOSSILES
+      custom_identifier: PDL_00020
+      mandat_status: pending
+      position: POINT(2.4505686 48.846625099999976)
+      description: "PDL Autres Combustibles Fossiles"
+      identifiant_contrat: "00000001"
+      fournisseur: "Autre"
+      date_debut_contrat: "2025-01-01"
+      date_fin_contrat: "2025-12-31"
+      unit: "kwh"
+      volume_de_stockage:
+  - model: app.models.pdl.PDLEau
+    data:
+      id: 3d5f0a2e-8c1b-4c77-9f01-2b9a6d4e7c10
+      type_energie: eau
+      op_id: "219400801"
+      pdl_identifier: CPT-EAU-00001
+      custom_identifier: PDL_00021
+      mandat_status: not_applicable
+      position: POINT(2.4505686 48.846625099999976)
+      description: "Compteur d'eau"
+      unit: "m3"
+      distributeur_eau: "Régie des eaux"

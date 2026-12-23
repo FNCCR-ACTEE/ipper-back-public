@@ -1,0 +1,354 @@
+{
+  "default_scenario": "success",
+  "pdls": {
+    "00": {
+      "scenario": "success",
+      "data": {
+        "type_comptage_libelle": "CCB+",
+        "type_comptage_code": "AMM_OR_AMM",
+        "segment_code": "C5",
+        "puissance_valeur": "9",
+        "puissance_raccordement": "9",
+        "puissance_unite": "kVA",
+        "adresse_escalier_etage_appartement": null,
+        "adresse_batiment": null,
+        "adresse_voie": "10 RUE DE LA PAIX",
+        "adresse_lieu_dit": null,
+        "adresse_code_postal": "75002",
+        "adresse_commune": "PARIS",
+        "adresse_commune_code": "75056",
+        "tic_activee": "true",
+        "mode_releve_code": "TRLV",
+        "mode_releve_libelle": "Télérelevé",
+        "media_releve_libelle": "Téléreport",
+        "mode_traitement_libelle": "Mesures brutes",
+        "periodicite_libelle": "Quotidienne",
+        "etat_contractuel": "SERVC"
+      }
+    },
+    "11": {
+      "scenario": "success_no_consent",
+      "data": {
+        "type_comptage_libelle": "CCB+",
+        "type_comptage_code": "AMM_OR_AMM",
+        "segment_code": "C5",
+        "puissance_valeur": "9",
+        "puissance_raccordement": "9",
+        "puissance_unite": "kVA",
+        "adresse_escalier_etage_appartement": null,
+        "adresse_batiment": null,
+        "adresse_voie": "10 RUE DE LA PAIX",
+        "adresse_lieu_dit": null,
+        "adresse_code_postal": "75002",
+        "adresse_commune": "PARIS",
+        "adresse_commune_code": "75056",
+        "tic_activee": "true",
+        "mode_releve_code": "TRLV",
+        "mode_releve_libelle": "Télérelevé",
+        "media_releve_libelle": "Téléreport",
+        "periodicite_libelle": "Quotidienne",
+        "etat_contractuel": "SERVC"
+      }
+    },
+    "12": {
+      "scenario": "success",
+      "data": {
+        "type_comptage_libelle": "PME-PMI",
+        "type_comptage_code": "AMM",
+        "segment_code": "C4",
+        "puissance_valeur": "37",
+        "puissance_raccordement": "37",
+        "puissance_unite": "kVA",
+        "adresse_escalier_etage_appartement": null,
+        "adresse_batiment": null,
+        "adresse_voie": "RUE DU REC",
+        "adresse_lieu_dit": null,
+        "adresse_code_postal": "12100",
+        "adresse_commune": "MILLAU",
+        "adresse_commune_code": "12145",
+        "tic_activee": "false",
+        "parametres_tele_acces": true,
+        "mode_releve_code": "TRLV",
+        "mode_releve_libelle": "Télérelevé",
+        "media_releve_code": "RTC",
+        "media_releve_libelle": "Téléaccès",
+        "mode_traitement_libelle": "Mesures brutes",
+        "periodicite_libelle": "Quotidienne",
+        "etat_contractuel": "SERVC"
+      }
+    },
+    "13": {
+      "scenario": "success",
+      "data": {
+        "type_comptage_libelle": "PME-PMI",
+        "type_comptage_code": "AMM",
+        "segment_code": "C4",
+        "puissance_valeur": "42",
+        "puissance_raccordement": "42",
+        "puissance_unite": "kVA",
+        "adresse_escalier_etage_appartement": null,
+        "adresse_batiment": null,
+        "adresse_voie": "2 PLACE DU MARCHE",
+        "adresse_lieu_dit": null,
+        "adresse_code_postal": "81000",
+        "adresse_commune": "ALBI",
+        "adresse_commune_code": "81004",
+        "tic_activee": "false",
+        "parametres_tele_acces": true,
+        "mode_releve_code": "TRLV",
+        "mode_releve_libelle": "Télérelevé",
+        "media_releve_code": "RTC",
+        "media_releve_libelle": "Téléaccès",
+        "mode_traitement_libelle": "Mesures brutes",
+        "periodicite_libelle": "Mensuelle",
+        "etat_contractuel": "SERVC"
+      }
+    },
+    "14": {
+      "scenario": "success",
+      "data": {
+        "type_comptage_libelle": "PME-PMI",
+        "type_comptage_code": "AMM",
+        "segment_code": "C4",
+        "puissance_valeur": "60",
+        "puissance_raccordement": "60",
+        "puissance_unite": "kVA",
+        "adresse_escalier_etage_appartement": null,
+        "adresse_batiment": null,
+        "adresse_voie": "8 AVENUE DE LA GARE",
+        "adresse_lieu_dit": null,
+        "adresse_code_postal": "30000",
+        "adresse_commune": "NIMES",
+        "adresse_commune_code": "30189",
+        "tic_activee": "false",
+        "parametres_tele_acces": true,
+        "mode_releve_code": "TRLV",
+        "mode_releve_libelle": "Télérelevé",
+        "media_releve_code": "GSM",
+        "media_releve_libelle": "Téléaccès",
+        "mode_traitement_libelle": "Mesures brutes",
+        "periodicite_libelle": "Quotidienne",
+        "etat_contractuel": "SERVC"
+      }
+    },
+    "21": {
+      "scenario": "success",
+      "data": {
+        "type_comptage_libelle": "PME-PMI",
+        "type_comptage_code": "AMM",
+        "segment_code": "C4",
+        "puissance_valeur": "48",
+        "puissance_raccordement": "48",
+        "puissance_unite": "kVA",
+        "adresse_escalier_etage_appartement": null,
+        "adresse_batiment": null,
+        "adresse_voie": "15 RUE DES ECOLES",
+        "adresse_lieu_dit": null,
+        "adresse_code_postal": "34000",
+        "adresse_commune": "MONTPELLIER",
+        "adresse_commune_code": "34172",
+        "tic_activee": "false",
+        "parametres_tele_acces": true,
+        "mode_releve_code": "TRLV",
+        "mode_releve_libelle": "Télérelevé",
+        "media_releve_code": "IP",
+        "media_releve_libelle": "Téléaccès",
+        "mode_traitement_libelle": "Mesures brutes",
+        "periodicite_libelle": "Quotidienne",
+        "etat_contractuel": "SERVC"
+      }
+    },
+    "22": {
+      "scenario": "success",
+      "data": {
+        "type_comptage_libelle": "CBE",
+        "type_comptage_code": "AMM",
+        "segment_code": "C4",
+        "puissance_valeur": "36",
+        "puissance_raccordement": "36",
+        "puissance_unite": "kVA",
+        "adresse_escalier_etage_appartement": null,
+        "adresse_batiment": null,
+        "adresse_voie": "5 AVENUE DES CHAMPS ELYSEES",
+        "adresse_lieu_dit": null,
+        "adresse_code_postal": "75008",
+        "adresse_commune": "PARIS",
+        "adresse_commune_code": "75008",
+        "tic_activee": "false",
+        "parametres_tele_acces": true,
+        "mode_releve_code": "TRLV",
+        "mode_releve_libelle": "Télérelevé",
+        "media_releve_code": "RTC",
+        "media_releve_libelle": "Téléaccès",
+        "mode_traitement_libelle": "Mesures corrigées",
+        "periodicite_libelle": "Hebdomadaire",
+        "etat_contractuel": "SERVC"
+      }
+    },
+    "24": {
+      "scenario": "success",
+      "data": {
+        "type_comptage_libelle": "CCB+",
+        "type_comptage_code": "AMM_OR_AMM",
+        "segment_code": "C5",
+        "puissance_valeur": "12",
+        "puissance_raccordement": "12",
+        "puissance_unite": "kVA",
+        "adresse_escalier_etage_appartement": null,
+        "adresse_batiment": null,
+        "adresse_voie": "3 RUE DE LA REPUBLIQUE",
+        "adresse_lieu_dit": null,
+        "adresse_code_postal": "73200",
+        "adresse_commune": "ALBERTVILLE",
+        "adresse_commune_code": "73011",
+        "tic_activee": "true",
+        "mode_releve_code": "TRLV",
+        "mode_releve_libelle": "Télérelevé",
+        "media_releve_libelle": "Téléreport",
+        "mode_traitement_libelle": "Mesures brutes",
+        "periodicite_libelle": "Quotidienne",
+        "etat_contractuel": "SERVC"
+      }
+    },
+    "99": {
+      "scenario": "success",
+      "data": {
+        "type_comptage_libelle": "CBE",
+        "type_comptage_code": "AMM",
+        "segment_code": "C4",
+        "puissance_valeur": "36",
+        "puissance_raccordement": "36",
+        "puissance_unite": "kVA",
+        "adresse_escalier_etage_appartement": null,
+        "adresse_batiment": null,
+        "adresse_voie": "12 RUE DU FAUBOURG",
+        "adresse_lieu_dit": null,
+        "adresse_code_postal": "69001",
+        "adresse_commune": "LYON",
+        "adresse_commune_code": "69381",
+        "tic_activee": "false",
+        "mode_releve_code": "PLAC",
+        "mode_releve_libelle": "Relevé sur site",
+        "media_releve_libelle": "Courrier",
+        "periodicite_libelle": "Semestrielle",
+        "etat_contractuel": "SERVC"
+      }
+    },
+    "33": {
+      "scenario": "unknown"
+    },
+    "44": {
+      "scenario": "timeout"
+    },
+    "55": {
+      "scenario": "api_error",
+      "error_detail": "Proxy SGE indisponible (mock)"
+    }
+  },
+  "mesures_default_scenario": "success",
+  "mesures_pdls": {
+    "00": {
+      "scenario": "success",
+      "data": {
+        "base_wh": 350000
+      }
+    },
+    "11": {
+      "scenario": "success",
+      "data": {
+        "base_wh": 350000,
+        "incomplete_month_indices": [
+          0
+        ]
+      }
+    },
+    "12": {
+      "scenario": "index_fallback",
+      "data": {
+        "base_wh": 350000,
+        "energie_behaviour": "SGT4G3",
+        "index_profile": "daily_fmr"
+      }
+    },
+    "13": {
+      "scenario": "index_fallback",
+      "data": {
+        "base_wh": 350000,
+        "energie_behaviour": "SGT4G3",
+        "index_profile": "monthly_rm",
+        "reading_day": 15
+      }
+    },
+    "14": {
+      "scenario": "index_fallback",
+      "data": {
+        "base_wh": 350000,
+        "energie_behaviour": "SGT4G3",
+        "index_profile": "daily_fmr",
+        "reset_date": "2026-03-10"
+      }
+    },
+    "21": {
+      "scenario": "index_fallback",
+      "data": {
+        "base_wh": 350000,
+        "energie_behaviour": "empty",
+        "index_profile": "daily_fmr"
+      }
+    },
+    "22": {
+      "scenario": "index_fallback",
+      "data": {
+        "base_wh": 350000,
+        "energie_behaviour": "SGT4G3",
+        "index_profile": "daily_fmr"
+      }
+    },
+    "24": {
+      "scenario": "index_fallback",
+      "data": {
+        "base_wh": 350000,
+        "energie_behaviour": "SGT4G3",
+        "index_profile": "totalisateur_c5"
+      }
+    },
+    "66": {
+      "scenario": "partial_estime",
+      "data": {
+        "base_wh": 350000,
+        "estimated_month_indices": [
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    "77": {
+      "scenario": "consent_refused"
+    },
+    "88": {
+      "scenario": "history_depth"
+    },
+    "33": {
+      "scenario": "point_inconnu"
+    },
+    "44": {
+      "scenario": "timeout"
+    },
+    "99": {
+      "scenario": "success",
+      "data": {
+        "base_wh": 350000,
+        "missing_month_indices": [
+          3,
+          4,
+          15
+        ],
+        "partial_month_indices": [
+          7,
+          20
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,74 @@
+# Environnements et configuration
+.idea/
+**/.DS_Store
+**/.env*
+.ipper-init-config
+**/.venv/
+**/venv/
+**/.python-version
+**/.claude/settings.local.json
+**/.claude/commands/hd/
+.claude/worktrees/
+# Symlink into .venv created by the fastapi package skill: local only
+.claude/skills/fastapi
+/claudedocs
+/otel-data
+/docker-compose.override.yml
+
+# Cache Python
+**/*.pyc
+**/__pycache__/
+**/.pytest_cache/
+**/.ruff_cache/
+**/.mypy_cache/
+
+# Cache CI/CD (UV et pre-commit)
+**/.cache/
+**/.local/
+
+# Tests et coverage
+**/coverage.xml
+**/.coverage
+**/htmlcov/
+
+# Fichiers de données et logs
+**/logs
+traces/
+**/*.csv
+**/*.jsonl
+**/*.json
+**/*.log
+**/*.sql
+**/*.txt
+**/*.xlsx
+
+!.env.example
+!docker/pgadmin/servers.json
+!app/integrations/enedis/mock/fixtures.json
+!app/integrations/grdf/mock/fixtures.json
+# Jeu de données référentiel des environnements sans source (e2e) : versionné
+!app/fixtures/referentiel/dataset.json
+# Contrat OpenAPI de l'API partenaire (généré par make partner-openapi, versionné)
+# et niveaux de sévérité du contrôle oasdiff
+!docs/api/partner-openapi-v1.json
+!.github/oasdiff/severity-levels.txt
+# Scripts SQL d'exploitation (versionnés, joués manuellement)
+!scripts/sql/*.sql
+# Anonymization played by make backup-db on a throwaway copy of the database
+!app/db/anonymize_dump.sql
+!app/config/keycloak/ipper-realm.json
+!app/db/data/dju/*.xlsx
+!app/db/data/organisme_exclu/*.csv
+# Licence of the fonts of the review apps index page
+!deployment/review/index/fonts/OFL.txt
+
+# Forbid committing unencrypted deployment configurations
+deployment/env/*.env.yaml
+sopskeys.txt
+.sops.yaml
+
+# Playwright MCP screenshots and snapshots
+.playwright-mcp/
+
+# Each developer's real accounts (loaded after users.yaml by make update-users)
+app/fixtures/data/users.local.yaml

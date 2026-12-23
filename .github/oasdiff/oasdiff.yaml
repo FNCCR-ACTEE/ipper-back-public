@@ -1,0 +1,29 @@
+# oasdiff configuration of the partner API contract check: the partner-api-contract
+# job of .github/workflows/pull_request.yml and `make partner-openapi-breaking`
+# compare docs/api/partner-openapi-v1.json between the base branch and the pull
+# request with it. The rule (app/partner_api.py, Swagger « Versionnement »):
+# additions pass, removals / type changes / parameters becoming required fail.
+#
+# severity-levels.txt (one `check-id level` per line, no comment nor blank line
+# accepted by oasdiff) adjusts the defaults where they disagree with the rule:
+# - response-optional-property-removed / response-optional-write-only-property-removed
+#   are INFO by default: a removed field is a break for us, optional or not;
+# - request-parameter-removed (WARN) and request-property-removed (INFO): a
+#   removed parameter or body field is silently ignored by FastAPI, a client
+#   relying on it loses its filter or its data without any error;
+# - api-operation-id-removed (INFO, fires on a rename): operation ids name the
+#   methods of generated clients, they are derived from method and path and
+#   must not change;
+# - response-property-enum-value-added (ERR by default): allowed in v1, a client
+#   must tolerate an unknown value, kept as a warning so the pull request
+#   comment reminds to announce it in the version log;
+# - response-property-any-of-added / response-body-any-of-added (ERR by
+#   default): same reasoning for the response unions. A new kind of PDL is a new
+#   PDL class, so it reaches the `anyOf` of GET /pdl and GET /pdl/{id} as well as
+#   the `typeEnergie` enum: the response of an organism without any PDL of that
+#   kind is unchanged, the other members of the union keep their shape, and the
+#   new variant is announced in the version log. Kept as warnings, so a pull
+#   request adding one is reminded to announce it. Removing a variant, or
+#   changing the shape of an existing one, still fails.
+severity-levels: severity-levels.txt
+fail-on: ERR

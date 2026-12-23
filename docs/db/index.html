@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IPPER - Database Schema</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f8f9fa;
+      color: #2c3e50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      padding: 2.5rem;
+      text-align: center;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      font-size: 0.85rem;
+      color: #7f8c8d;
+      margin-bottom: 1.5rem;
+    }
+
+    .format-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .format-row:last-child {
+      border-bottom: none;
+    }
+
+    .format-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .format-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .format-actions a {
+      text-decoration: none;
+      color: #2c3e50;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      background: #fff;
+      transition: background 0.15s;
+    }
+
+    .format-actions a:hover {
+      background: #f0f0f0;
+    }
+
+    .formats {
+      margin-bottom: 1.25rem;
+    }
+
+    .back {
+      font-size: 0.8rem;
+      color: #7f8c8d;
+      text-decoration: none;
+    }
+
+    .back:hover {
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>IPPER - Database Schema</h1>
+    <p>Auto-generated ER diagram from SQLAlchemy models</p>
+    <div class="formats">
+      <div class="format-row">
+        <span class="format-label">SVG</span>
+        <div class="format-actions">
+          <a href="schema.svg" target="_blank">Preview</a>
+          <a href="schema.svg" download>Download</a>
+        </div>
+      </div>
+      <div class="format-row">
+        <span class="format-label">PNG</span>
+        <div class="format-actions">
+          <a href="schema.png" target="_blank">Preview</a>
+          <a href="schema.png" download>Download</a>
+        </div>
+      </div>
+    </div>
+    <a class="back" href="../">&larr; Back</a>
+  </div>
+</body>
+</html>

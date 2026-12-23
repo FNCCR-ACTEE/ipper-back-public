@@ -1,0 +1,36 @@
+objects:
+  # Site de test Vincennes (5 bâtiments)
+  # Format DGFiP réel observé en staging: commune INSEE 94080 + préfixe 000
+  # + section (1 lettre) + numéro parcelle (4 chiffres).
+  - data:
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      reference_cadastrale: "940800000O0247"
+    model: app.models.site.SiteParcelle
+  - data:
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      reference_cadastrale: "940800000O0248"
+    model: app.models.site.SiteParcelle
+  - data:
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      reference_cadastrale: "940800000P0102"
+    model: app.models.site.SiteParcelle
+
+  # Site verifie Vincennes — 1 parcelle
+  - data:
+      site_id: a1b2c3d4-e5f6-7890-abcd-ef1234567890
+      reference_cadastrale: "940800000Q0045"
+    model: app.models.site.SiteParcelle
+
+  # Site non verifie Vincennes — 2 parcelles
+  - data:
+      site_id: b2c3d4e5-f6a7-8901-bcde-f12345678901
+      reference_cadastrale: "940800000R0012"
+    model: app.models.site.SiteParcelle
+  - data:
+      site_id: b2c3d4e5-f6a7-8901-bcde-f12345678901
+      reference_cadastrale: "940800000R0013"
+    model: app.models.site.SiteParcelle
+  - data:
+      site_id: d4e5f6a7-b890-1234-bcde-f12345678903
+      reference_cadastrale: "940800000S0001"
+    model: app.models.site.SiteParcelle

@@ -1,0 +1,310 @@
+# Pre-commit hooks for IPPER project
+# See https://pre-commit.com for more information
+default_language_version:
+  python: python3.14
+
+# Global exclusions
+exclude: |
+  (?x)^(
+    .*\.min\.(js|css)|
+    .*\.bundle\.js|
+    app/db/backups/.*|
+    config/.*/.*|
+    .*\.egg-info/.*|
+    build/.*|
+    dist/.*|
+    node_modules/.*|
+    venv/.*|
+    \.venv/.*|
+    __pycache__/.*|
+    \.pytest_cache/.*|
+    \.mypy_cache/.*|
+    \.ruff_cache/.*|
+    \.coverage.*|
+    htmlcov/.*
+  )$
+
+repos:
+  # General file checks
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^(.*\.(md|markdown))$
+      - id: end-of-file-fixer
+        exclude: ^(\.vscode/.*|.*\.min\.js|.*\.min\.css)$
+      - id: check-yaml
+        exclude: ^docker-compose\.yml$
+      - id: check-added-large-files
+        args: ["--maxkb=1000"]
+        exclude: ^app/fixtures/data/.*\.yaml$
+      - id: check-case-conflict
+      - id: check-merge-conflict
+      - id: check-json
+        exclude: ^(\.vscode/.*|tsconfig.*\.json)$
+      - id: check-toml
+      - id: check-xml
+      - id: mixed-line-ending
+        args: ["--fix=lf"]
+        exclude: ^(\.vscode/.*|.*\.bat)$
+      - id: detect-private-key
+
+  # Python specific hooks
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.14.7
+    hooks:
+      # Run the linter
+      - id: ruff
+        args: [--fix]
+        files: ^.*\.py$
+        exclude: ^(config|app/db/backups)/
+      # Run the formatter
+      - id: ruff-format
+        files: ^.*\.py$
+        exclude: ^(config|app/db/backups)/
+
+  # Type checking with ty
+  - repo: local
+    hooks:
+      - id: ty
+        name: ty Type Checking
+        entry: uv run ty check --exit-zero
+        language: system
+        types: [python]
+        pass_filenames: false
+
+  # IPPER custom naming conventions (complements Ruff N8xx)
+  - repo: local
+    hooks:
+      - id: ipper-check-naming
+        name: "IPPER: Naming Conventions"
+        entry: uv run python3 scripts/hooks/check_naming.py
+        language: system
+        types: [python]
+        exclude: ^(config|app/db/backups|migrations/versions)/
+
+  # IPPER database naming conventions (SQLAlchemy models)
+  - repo: local
+    hooks:
+      - id: ipper-check-db-naming
+        name: "IPPER: Database Naming Conventions"
+        entry: uv run python3 scripts/hooks/check_db_naming.py
+        language: system
+        types: [python]
+        files: ^app/models/.*\.py$
+        exclude: ^app/models/__init__\.py$
+
+  # IPPER API REST conventions (FastAPI routes)
+  - repo: local
+    hooks:
+      - id: ipper-check-api-conventions
+        name: "IPPER: API REST Conventions"
+        entry: uv run python3 scripts/hooks/check_api_convention.py
+        language: system
+        types: [python]
+        files: ^app/controllers/.*/routes/.*\.py$
+        # carto.py: the MVT tile spec mandates a nested XYZ template
+        # (/carto/tiles/{layer}/{z}/{x}/{y}.mvt) that MapLibre's vector source
+        # requires; it cannot follow the flat-design / plural-prefix rules (IS-1264).
+        exclude: ^app/controllers/(.*/routes/__init__\.py|v1/routes/carto\.py)$
+
+  # IPPER Pydantic schema conventions
+  - repo: local
+    hooks:
+      - id: ipper-check-schema-conventions
+        name: "IPPER: Pydantic Schema Conventions"
+        entry: uv run python3 scripts/hooks/check_schema_convention.py
+        language: system
+        types: [python]
+        files: ^app/schemas/.*\.py$
+        exclude: ^app/schemas/__init__\.py$
+
+  # IPPER Enum and constants conventions
+  - repo: local
+    hooks:
+      - id: ipper-check-enum-conventions
+        name: "IPPER: Enum and Constants Conventions"
+        entry: uv run python3 scripts/hooks/check_enum_convention.py
+        language: system
+        types: [python]
+        files: ^app/enums/.*\.py$
+
+  # IPPER Service conventions
+  - repo: local
+    hooks:
+      - id: ipper-check-service-conventions
+        name: "IPPER: Service Conventions"
+        entry: uv run python3 scripts/hooks/check_service_convention.py
+        language: system
+        types: [python]
+        files: ^app/services/.*\.py$
+        exclude: ^app/services/__init__\.py$
+
+  # IPPER Dependency conventions
+  - repo: local
+    hooks:
+      - id: ipper-check-dependency-conventions
+        name: "IPPER: Dependency Conventions"
+        entry: uv run python3 scripts/hooks/check_dependency_convention.py
+        language: system
+        types: [python]
+        files: ^app/.*/dependencies/.*\.py$
+        exclude: ^app/.*/dependencies/__init__\.py$
+
+  # IPPER Migration naming conventions
+  - repo: local
+    hooks:
+      - id: ipper-check-migration-naming
+        name: "IPPER: Migration Naming Conventions"
+        entry: uv run python3 scripts/hooks/check_migration_naming.py
+        language: system
+        types: [python]
+        files: ^app/migrations/versions/.*\.py$
+        exclude: ^app/migrations/versions/__init__\.py$
+
+  # IPPER migration graph: one head, no duplicate revision id, no dangling
+  # down_revision. Whole-directory analysis. The comparison with the base
+  # branch (two pull requests colliding once merged) is the migration_heads
+  # workflow, and `make check-migrations` locally.
+  - repo: local
+    hooks:
+      - id: ipper-check-migration-heads
+        name: "IPPER: Migration Heads"
+        entry: uv run python3 scripts/hooks/check_migration_head.py
+        language: system
+        files: ^app/migrations/versions/.*\.py$
+        pass_filenames: false
+
+  # IPPER dead code detection (vulture, definitions only). Whole-project
+  # analysis: a definition is only dead when no other file uses it.
+  - repo: local
+    hooks:
+      - id: ipper-check-dead-code
+        name: "IPPER: Dead Code"
+        entry: uv run python3 scripts/hooks/check_dead_code.py
+        language: system
+        files: ^((app|tests|scripts)/.*\.py|pyproject\.toml)$
+        pass_filenames: false
+
+  # IPPER dependency hygiene (deptry): declared vs imported packages.
+  - repo: local
+    hooks:
+      - id: ipper-check-deps
+        name: "IPPER: Dependencies"
+        entry: uv run deptry .
+        language: system
+        files: ^((app|scripts)/.*\.py|pyproject\.toml|uv\.lock)$
+        pass_filenames: false
+
+  # IPPER MCD synchronisation (SQLAlchemy models vs docs/mcd_cible_v1.md)
+  - repo: local
+    hooks:
+      - id: ipper-check-mcd-sync
+        name: "IPPER: MCD Sync"
+        entry: uv run python3 scripts/hooks/check_mcd_sync.py
+        language: system
+        files: ^(app/models/.*\.py|docs/mcd_cible_v1\.md)$
+        pass_filenames: false
+
+  # IPPER DB comments: every table and column of the models carries a
+  # PostgreSQL comment (schema documentation for the data teams, in French).
+  - repo: local
+    hooks:
+      - id: ipper-check-db-comments
+        name: "IPPER: DB Comments"
+        entry: uv run python3 scripts/hooks/check_db_comment.py
+        language: system
+        # app/db/base.py declares the created_at/updated_at comments
+        files: ^app/(models/.*|db/base)\.py$
+        pass_filenames: false
+
+  # IPPER partner API contract (docs/api/partner-openapi-v1.json vs the code).
+  # The schemas come from everywhere in app/, hence the wide pattern; the CI
+  # lint job runs it on every pull request anyway (--all-files).
+  - repo: local
+    hooks:
+      - id: ipper-check-partner-openapi-sync
+        name: "IPPER: Partner API Sync"
+        entry: uv run python3 scripts/hooks/check_partner_openapi_sync.py
+        language: system
+        files: ^(app/(?!migrations/).*\.py|scripts/export_partner_openapi\.py|docs/api/partner-openapi-v1\.json)$
+        pass_filenames: false
+
+  - repo: local
+    hooks:
+      - id: ipper-check-env-sync
+        name: "IPPER: Env Sync"
+        entry: uv run python3 scripts/hooks/check_env_sync.py
+        language: system
+        files: ^deployment/env/(develop|review|staging|local)\.env\.enc\.yaml$
+        pass_filenames: false
+
+  # CI, deployment and onboarding scripts (-x follows the sourced scripts/lib).
+  # restore-db.sh predates shellcheck and keeps its findings until it is rewritten.
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1
+    hooks:
+      - id: shellcheck
+        args: ["--shell=bash", "-x"]
+        files: ^(\.github/scripts|deployment|scripts)/.*\.sh$
+        exclude: ^scripts/restore-db\.sh$
+
+  # Security checks
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.9.2
+    hooks:
+      - id: bandit
+        args: ["-c", "pyproject.toml", "-r"]
+        files: ^.*\.py$
+
+  # Docker checks
+  - repo: https://github.com/hadolint/hadolint
+    rev: v2.14.0
+    hooks:
+      - id: hadolint-docker
+        args: ["--ignore", "DL3008", "--ignore", "DL3009"]
+
+  # YAML formatting
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v3.1.0
+    hooks:
+      - id: prettier
+        types_or: [yaml]
+        exclude: ^(docker-compose\.yml|config/.*/.*\.ya?ml|deployment/env/.*\.env\.enc\.yaml)$
+
+  # Check for secrets
+  - repo: https://github.com/Yelp/detect-secrets
+    rev: v1.5.0
+    hooks:
+      - id: detect-secrets
+        args: ["--baseline", ".secrets.baseline"]
+        exclude: ^(.*\.lock|package-lock\.json|poetry\.lock|uv\.lock|tests/.*|app/fixtures/data/.*\.yaml|app/config/keycloak/.*\.json|\.sops\.yaml|deployment/env/.*\.env\.enc\.yaml)$
+
+  - repo: https://github.com/compilerla/conventional-pre-commit
+    rev: v4.3.0
+    hooks:
+      - id: conventional-pre-commit
+        stages: [commit-msg]
+        args: []
+
+  # SQL formatting (for migrations)
+  - repo: https://github.com/sqlfluff/sqlfluff
+    rev: 3.5.0
+    hooks:
+      - id: sqlfluff-lint
+        files: ^app/db/alembic/versions/.*\.py$
+        args: ["--dialect", "postgres"]
+      - id: sqlfluff-fix
+        files: ^app/db/alembic/versions/.*\.py$
+        args: ["--dialect", "postgres"]
+
+# Configuration for specific tools
+ci:
+  autofix_commit_msg: |
+    [pre-commit.ci] auto fixes from hooks
+
+    for more information, see https://pre-commit.ci
+  autofix_prs: false
+  autoupdate_commit_msg: "[pre-commit.ci] pre-commit autoupdate"
+  autoupdate_schedule: weekly
+  skip: [hadolint-docker, sqlfluff-lint, sqlfluff-fix]

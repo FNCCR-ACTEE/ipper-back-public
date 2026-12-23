@@ -1,0 +1,9 @@
+objects:
+  - data:
+      batiment_id: f1234567-89ab-cdef-0123-456789abcdef
+      rnb_id: "RNBVINC001"
+    model: app.models.batiment.BatimentRNB
+  - data:
+      batiment_id: a2345678-9abc-def0-1234-56789abcdef0
+      rnb_id: "RNBVINC002"
+    model: app.models.batiment.BatimentRNB

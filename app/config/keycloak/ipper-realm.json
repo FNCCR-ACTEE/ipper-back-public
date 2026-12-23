@@ -1,0 +1,526 @@
+{
+  "realm": "ipper",
+  "displayName": "IPPER (développement local)",
+  "enabled": true,
+  "sslRequired": "none",
+  "loginWithEmailAllowed": true,
+  "registrationAllowed": false,
+  "internationalizationEnabled": true,
+  "supportedLocales": [
+    "fr"
+  ],
+  "defaultLocale": "fr",
+  "clientScopes": [
+    {
+      "name": "basic",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "sub",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-sub-mapper",
+          "config": {
+            "access.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "name": "email",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "email",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "config": {
+            "user.attribute": "email",
+            "claim.name": "email",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "email verified",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "config": {
+            "user.attribute": "emailVerified",
+            "claim.name": "email_verified",
+            "jsonType.label": "boolean",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "name": "profile",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "given name",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "config": {
+            "user.attribute": "firstName",
+            "claim.name": "given_name",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        },
+        {
+          "name": "family name",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "config": {
+            "user.attribute": "lastName",
+            "claim.name": "family_name",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "name": "given_name",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "given_name",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "config": {
+            "user.attribute": "firstName",
+            "claim.name": "given_name",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "name": "usual_name",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "usual_name",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-property-mapper",
+          "config": {
+            "user.attribute": "lastName",
+            "claim.name": "usual_name",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "name": "siret",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "siret",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "config": {
+            "user.attribute": "siret",
+            "claim.name": "siret",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "name": "uid",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": []
+    }
+  ],
+  "defaultDefaultClientScopes": [
+    "basic",
+    "email",
+    "profile"
+  ],
+  "defaultOptionalClientScopes": [
+    "given_name",
+    "usual_name",
+    "siret",
+    "uid"
+  ],
+  "clients": [
+    {
+      "clientId": "ipper",
+      "name": "IPPER",
+      "enabled": true,
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "ipper-dev-secret",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "redirectUris": [
+        "http://localhost*",
+        "http://127.0.0.1*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost*##http://127.0.0.1*",
+        "pkce.code.challenge.method": ""
+      },
+      "defaultClientScopes": [
+        "basic",
+        "email",
+        "profile",
+        "given_name",
+        "usual_name",
+        "siret"
+      ],
+      "optionalClientScopes": [
+        "uid"
+      ],
+      "fullScopeAllowed": false
+    }
+  ],
+  "users": [
+    {
+      "id": "d693ecca-dfb4-5fe9-ad2b-d9ce407e5eee",
+      "username": "ipper-admin@example.org",
+      "email": "ipper-admin@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Ipper",
+      "lastName": "Admin",
+      "attributes": {
+        "siret": [
+          "21940080100010"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ipper",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "1721846f-54b6-5256-8756-69e5679c7296",
+      "username": "ipper-editor@example.org",
+      "email": "ipper-editor@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Ipper",
+      "lastName": "Editor",
+      "attributes": {
+        "siret": [
+          "21940080100010"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ipper",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "de33e0cf-6500-558f-ac52-22aaca49b405",
+      "username": "admin@example.org",
+      "email": "admin@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Admin",
+      "lastName": "Vincennes",
+      "attributes": {
+        "siret": [
+          "21940080100010"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ipper",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "1fbe2a8e-cedf-5964-8b7e-f4766f7c12d4",
+      "username": "editor@example.org",
+      "email": "editor@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Editor",
+      "lastName": "Vincennes",
+      "attributes": {
+        "siret": [
+          "21940080100010"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ipper",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "1eac91dc-4ade-5d79-9fce-883cf8662adc",
+      "username": "reader@example.org",
+      "email": "reader@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Reader",
+      "lastName": "Vincennes",
+      "attributes": {
+        "siret": [
+          "21940080100010"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ipper",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "3ad2aa51-b7e4-55b6-a7f3-09a2186a4a00",
+      "username": "editor-sites-pdl@example.org",
+      "email": "editor-sites-pdl@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "EditorSitesPdl",
+      "lastName": "Vincennes",
+      "attributes": {
+        "siret": [
+          "21940080100010"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ipper",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "ef96c5df-3f2a-5988-b207-138e134f0afd",
+      "username": "editor-eclairage-pdl@example.org",
+      "email": "editor-eclairage-pdl@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "EditorEclairagePdl",
+      "lastName": "Vincennes",
+      "attributes": {
+        "siret": [
+          "21940080100010"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ipper",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "0a990528-7282-55c3-8bcd-4f68f68029b5",
+      "username": "editor-vehicules@example.org",
+      "email": "editor-vehicules@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "EditorVehicules",
+      "lastName": "Vincennes",
+      "attributes": {
+        "siret": [
+          "21940080100010"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ipper",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "2bbf666e-1f19-5488-ad1c-c5f1f4d7673e",
+      "username": "editor-sites-pdl-eclairage@example.org",
+      "email": "editor-sites-pdl-eclairage@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "EditorSitesPdlEclairage",
+      "lastName": "Vincennes",
+      "attributes": {
+        "siret": [
+          "21940080100010"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ipper",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "311e82d2-fbd1-5f6b-b4de-af14acce5226",
+      "username": "editor-sites-pdl-vehicules@example.org",
+      "email": "editor-sites-pdl-vehicules@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "EditorSitesPdlVehicules",
+      "lastName": "Vincennes",
+      "attributes": {
+        "siret": [
+          "21940080100010"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ipper",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "b5e6eae6-0aac-55cd-8438-7897db6f8403",
+      "username": "nouveau@example.org",
+      "email": "nouveau@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Nouveau",
+      "lastName": "Vincennes",
+      "attributes": {
+        "siret": [
+          "21940080100010"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ipper",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "77f01c68-7fcb-5941-8f06-039bc6b2788f",
+      "username": "prive@example.org",
+      "email": "prive@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "Prive",
+      "lastName": "Prestataire",
+      "attributes": {
+        "siret": [
+          "99999999900010"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ipper",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "685f2927-39a0-55fa-9e9e-751710615440",
+      "username": "prive-editor@example.org",
+      "email": "prive-editor@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "PriveEditor",
+      "lastName": "Prestataire",
+      "attributes": {
+        "siret": [
+          "99999999900010"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ipper",
+          "temporary": false
+        }
+      ]
+    },
+    {
+      "id": "99e8608a-8764-5727-bfeb-79a7f39743ce",
+      "username": "e2e-user@example.org",
+      "email": "e2e-user@example.org",
+      "emailVerified": true,
+      "enabled": true,
+      "firstName": "E2E",
+      "lastName": "USER",
+      "attributes": {
+        "siret": [
+          "21940080100010"
+        ]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "ipper",
+          "temporary": false
+        }
+      ]
+    }
+  ]
+}

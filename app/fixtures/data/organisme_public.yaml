@@ -1,0 +1,34 @@
+objects:
+  # ========== ILE-DE-FRANCE (Parent - REGION) ==========
+  - model: app.models.organisme_public.OrganismePublic
+    data:
+      id: "237500079"
+      nom: "Ile-de-France"
+      type_op: region
+
+  # ========== VINCENNES (Enfant - COMMUNE) ==========
+  - model: app.models.organisme_public.OrganismePublic
+    data:
+      id: "219400801"
+      nom: "Vincennes"
+      type_op: commune
+
+  # ========== MALAKOFF (Enfant - COMMUNE) ==========
+  - model: app.models.organisme_public.OrganismePublic
+    data:
+      id: "219200466"
+      nom: "Malakoff"
+      type_op: commune
+
+  # ========== RELATIONS PARENT-ENFANT ==========
+  # Vincennes est enfant de Ile-de-France
+  - model: app.models.organisme_public.OrganismePublicParent
+    data:
+      parent_id: "237500079"
+      child_id: "219400801"
+
+  # Malakoff est enfant de Ile-de-France
+  - model: app.models.organisme_public.OrganismePublicParent
+    data:
+      parent_id: "237500079"
+      child_id: "219200466"

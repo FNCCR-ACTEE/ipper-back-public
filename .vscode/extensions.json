@@ -1,0 +1,17 @@
+{
+  "recommendations": [
+    // Python - language support, linting, formatting
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "charliermarsh.ruff",
+    "ms-python.mypy-type-checker",
+
+    // Python - ease of coding
+    "kevinrose.vsc-python-indent",
+    "oderwat.indent-rainbow",
+    "njpwerner.autodocstring",
+
+    // Json, YAML, Markdown - formatting
+    "esbenp.prettier-vscode",
+  ]
+}

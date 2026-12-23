@@ -1,0 +1,65 @@
+{
+  "body": [
+    {
+      "cle_interop_ban": [
+        "49328_68c08e_00144"
+      ],
+      "lat": 47.25395606284867,
+      "lon": -0.107639987104456,
+      "rnb_id": "17YQJPQQM2SX"
+    },
+    {
+      "cle_interop_ban": [
+        "49328_68c08e_00144",
+        "49328_9vluut_00144",
+        "49328_tvx6dv_00010",
+        "49328_tvx6dv_00024"
+      ],
+      "lat": 47.253373754746036,
+      "lon": -0.107926254861065,
+      "rnb_id": "J38DQG5KA6BT"
+    }
+  ],
+  "body_text": null,
+  "elapsed_ms": 68.0,
+  "headers": {
+    "content-range": "0-1/*",
+    "content-type": "application/json; charset=utf-8"
+  },
+  "json": {
+    "p_geom": {
+      "coordinates": [
+        [
+          [
+            -0.1082,
+            47.2532
+          ],
+          [
+            -0.1073,
+            47.2532
+          ],
+          [
+            -0.1073,
+            47.2543
+          ],
+          [
+            -0.1082,
+            47.2543
+          ],
+          [
+            -0.1082,
+            47.2532
+          ]
+        ]
+      ],
+      "type": "Polygon"
+    },
+    "p_limit": 1000,
+    "p_ratio": 0.5
+  },
+  "method": "POST",
+  "name": "rpc_rnbs_for_emprise",
+  "params": null,
+  "path": "/rpc/rnbs_for_emprise",
+  "status_code": 200
+}

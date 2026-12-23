@@ -1,0 +1,2930 @@
+{
+  "_comment": "Scenarios of the GRDF ADICT mock, taken from « API GRDF ADICT_JDD_BAS_v1.4.xlsx ». A scenario is chosen per endpoint family by the last two characters of the PCE (or of the id_droit_acces); see the `ids` map of each family below. {pce} placeholders are replaced by the requested identifier.",
+  "token": {
+    "access_token": "mock-grdf-adict-token",
+    "expires_in": 14400,
+    "token_type": "Bearer",
+    "scope": "/adict/bas/v6"
+  },
+  "consos_publiees": {
+    "default_scenario": "success_1M",
+    "ids": {
+      "92": "obsolete",
+      "17": "success_1M",
+      "02": "success_6M",
+      "55": "success_JJ",
+      "47": "success_MM",
+      "12": "no_right",
+      "15": "expired",
+      "70": "revoked_holder",
+      "26": "revoked_tiers",
+      "54": "stream_retry",
+      "59": "tech_error",
+      "18": "history_depth",
+      "44": "timeout"
+    },
+    "scenarios": {
+      "success_1M": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2021-01-01",
+              "date_fin": "2021-10-15"
+            },
+            "releve_debut": {
+              "date_releve": "2021-08-02T06:00:00+02:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Vide",
+              "statut_releve": "Absence de Données",
+              "index_brut_debut": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2021-08-02T06:00:00+02:00",
+              "raison_releve": "NSI",
+              "libelle_raison_releve": "Nouvelle situation",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 111,
+                "horodate_Index": "2021-08-02T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2021-08-02T06:00:00+02:00",
+              "date_fin_consommation": "2021-08-02T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 0,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": null
+              },
+              "volume_converti": 0,
+              "energie": 0,
+              "type_qualif_conso": "Absence de Données",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": null,
+              "type_conso": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": null,
+              "date_fin_bordereau": null,
+              "nb_jour_gazier": null
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2021-01-01",
+              "date_fin": "2021-10-15"
+            },
+            "releve_debut": {
+              "date_releve": "2021-08-02T06:00:00+02:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 111,
+                "horodate_Index": "2021-08-02T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2021-08-12T06:00:00+02:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 112,
+                "horodate_Index": "2021-08-12T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2021-08-02T06:00:00+02:00",
+              "date_fin_consommation": "2021-08-12T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 1,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": 11.25
+              },
+              "volume_converti": 0,
+              "energie": 11,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": null,
+              "type_conso": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": null,
+              "date_fin_bordereau": null,
+              "nb_jour_gazier": null
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2021-01-01",
+              "date_fin": "2021-10-15"
+            },
+            "releve_debut": {
+              "date_releve": "2021-08-12T06:00:00+02:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 112,
+                "horodate_Index": "2021-08-12T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2021-09-01T06:00:00+02:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 115,
+                "horodate_Index": "2021-09-01T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2021-08-12T06:00:00+02:00",
+              "date_fin_consommation": "2021-09-01T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 3,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": 11.25
+              },
+              "volume_converti": 0,
+              "energie": 34,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": null,
+              "type_conso": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": null,
+              "date_fin_bordereau": null,
+              "nb_jour_gazier": null
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2021-01-01",
+              "date_fin": "2021-10-15"
+            },
+            "releve_debut": {
+              "date_releve": "2021-09-01T06:00:00+02:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 115,
+                "horodate_Index": "2021-09-01T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2021-09-12T06:00:00+02:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 116,
+                "horodate_Index": "2021-09-12T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2021-09-01T06:00:00+02:00",
+              "date_fin_consommation": "2021-09-12T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 1,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": 11.25
+              },
+              "volume_converti": 0,
+              "energie": 11,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": null,
+              "type_conso": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": null,
+              "date_fin_bordereau": null,
+              "nb_jour_gazier": null
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2021-01-01",
+              "date_fin": "2021-10-15"
+            },
+            "releve_debut": {
+              "date_releve": "2021-09-12T06:00:00+02:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 116,
+                "horodate_Index": "2021-09-12T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2021-10-01T06:00:00+02:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 119,
+                "horodate_Index": "2021-10-01T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2021-09-12T06:00:00+02:00",
+              "date_fin_consommation": "2021-10-01T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 3,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": 11.43
+              },
+              "volume_converti": 0,
+              "energie": 34,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": null,
+              "type_conso": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": null,
+              "date_fin_bordereau": null,
+              "nb_jour_gazier": null
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2021-01-01",
+              "date_fin": "2021-10-15"
+            },
+            "releve_debut": {
+              "date_releve": "2021-10-01T06:00:00+02:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 119,
+                "horodate_Index": "2021-10-01T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2021-10-12T06:00:00+02:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 121,
+                "horodate_Index": "2021-10-12T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2021-10-01T06:00:00+02:00",
+              "date_fin_consommation": "2021-10-12T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 2,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": 11.43
+              },
+              "volume_converti": 0,
+              "energie": 23,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": null,
+              "type_conso": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": null,
+              "date_fin_bordereau": null,
+              "nb_jour_gazier": null
+            },
+            "statut_restitution": null
+          }
+        ]
+      },
+      "success_6M": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2021-01-01",
+              "date_fin": "2022-01-01"
+            },
+            "releve_debut": null,
+            "releve_fin": null,
+            "consommation": null,
+            "statut_restitution": {
+              "code": "1000008",
+              "message": "Il n'y a pas de données correspondant à ce PCE sur la période demandée."
+            }
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2021-01-01",
+              "date_fin": "2022-01-01"
+            },
+            "releve_debut": {
+              "date_releve": "2021-08-03T06:00:00+02:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 858,
+                "horodate_Index": "2021-08-03T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2022-02-03T06:00:00+01:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 5926,
+                "horodate_Index": "2022-02-03T06:00:00+01:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2021-08-03T06:00:00+02:00",
+              "date_fin_consommation": "2022-02-03T06:00:00+01:00",
+              "flag_retour_zero": false,
+              "volume_brut": 5068,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": 11.21
+              },
+              "volume_converti": 0,
+              "energie": 56812,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": null,
+              "type_conso": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": null,
+              "date_fin_bordereau": null,
+              "nb_jour_gazier": null
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2022-01-01",
+              "date_fin": "2023-01-01"
+            },
+            "releve_debut": {
+              "date_releve": "2022-02-03T06:00:00+01:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 5926,
+                "horodate_Index": "2022-02-03T06:00:00+01:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2022-08-18T06:00:00+02:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Estimation",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 8641,
+                "horodate_Index": "2022-08-18T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2022-02-03T06:00:00+01:00",
+              "date_fin_consommation": "2022-08-18T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 2715,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": 11.18
+              },
+              "volume_converti": 0,
+              "energie": 30354,
+              "type_qualif_conso": "Estimé",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": null,
+              "type_conso": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": null,
+              "date_fin_bordereau": null,
+              "nb_jour_gazier": null
+            },
+            "statut_restitution": null
+          }
+        ]
+      },
+      "success_JJ": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2023-01-11",
+              "date_fin": "2023-02-11"
+            },
+            "releve_debut": {
+              "date_releve": "2023-01-25T06:00:00+01:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 960905,
+                "horodate_Index": "2023-01-25T06:00:00+01:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 1617440,
+                "horodate_Index": "2023-01-25T06:00:00+01:00"
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-02-10T06:00:00+01:00",
+              "raison_releve": "CFR",
+              "libelle_raison_releve": "Changementde fréquence de relevé",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 994879,
+                "horodate_Index": "2023-02-10T06:00:00+01:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 1660030,
+                "horodate_Index": "2023-02-10T06:00:00+01:00"
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2023-01-25T06:00:00+01:00",
+              "date_fin_consommation": "2023-02-10T06:00:00+01:00",
+              "flag_retour_zero": false,
+              "volume_brut": 33974,
+              "coeff_calcul": {
+                "coeff_pta": 1.254,
+                "valeur_pcs": 11.573,
+                "coeff_conversion": null
+              },
+              "volume_converti": 42590,
+              "energie": 492891,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": null,
+              "type_conso": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": null,
+              "date_fin_bordereau": null,
+              "nb_jour_gazier": null
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2023-01-11",
+              "date_fin": "2023-02-11"
+            },
+            "releve_debut": {
+              "date_releve": "2023-02-10T06:00:00+01:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 994879,
+                "horodate_Index": "2023-02-10T06:00:00+01:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 1660030,
+                "horodate_Index": "2023-02-10T06:00:00+01:00"
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-02-11T06:00:00+01:00",
+              "raison_releve": "CFR",
+              "libelle_raison_releve": "Changementde fréquence de relevé",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 1032480,
+                "horodate_Index": "2023-02-28T06:00:00+01:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 1706990,
+                "horodate_Index": "2023-02-28T06:00:00+01:00"
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2023-02-10T06:00:00+01:00",
+              "date_fin_consommation": "2023-02-11T06:00:00+01:00",
+              "flag_retour_zero": false,
+              "volume_brut": 2374,
+              "coeff_calcul": {
+                "coeff_pta": 1.259,
+                "valeur_pcs": 11.587,
+                "coeff_conversion": null
+              },
+              "volume_converti": 2990,
+              "energie": 34645,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": "2023-02-10",
+              "type_conso": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": "2023-02-10T06:00:00+01:00",
+              "date_fin_bordereau": "2023-02-28T06:00:00+01:00",
+              "nb_jour_gazier": 19
+            },
+            "statut_restitution": null
+          }
+        ]
+      },
+      "success_MM": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "GI151947"
+            },
+            "periode": {
+              "valeur": "2023-01",
+              "date_debut": "2023-01-01",
+              "date_fin": "2023-02-01"
+            },
+            "releve_debut": {
+              "date_releve": "2023-01-01T06:00:00+01:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Vide",
+              "statut_releve": "Absence de Données",
+              "index_brut_debut": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-01-01T06:00:00+01:00",
+              "raison_releve": "CHF1",
+              "libelle_raison_releve": "Changement de fournisseur",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 34547,
+                "horodate_Index": "2023-01-01T06:00:00+01:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2023-01-01T06:00:00+01:00",
+              "date_fin_consommation": "2023-01-01T06:00:00+01:00",
+              "flag_retour_zero": false,
+              "volume_brut": 0,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": null
+              },
+              "volume_converti": 0,
+              "energie": 0,
+              "type_qualif_conso": "Absence de Données",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": null,
+              "type_conso": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": null,
+              "date_fin_bordereau": null,
+              "nb_jour_gazier": null
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "GI151947"
+            },
+            "periode": {
+              "valeur": "2023-01",
+              "date_debut": "2023-01-01",
+              "date_fin": "2023-02-01"
+            },
+            "releve_debut": {
+              "date_releve": "2023-01-01T06:00:00+01:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 34547,
+                "horodate_Index": "2023-01-01T06:00:00+01:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-01-27T06:00:00+01:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 37141,
+                "horodate_Index": "2023-01-27T06:00:00+01:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2023-01-01T06:00:00+01:00",
+              "date_fin_consommation": "2023-01-27T06:00:00+01:00",
+              "flag_retour_zero": false,
+              "volume_brut": 2594,
+              "coeff_calcul": {
+                "coeff_pta": 1.267,
+                "valeur_pcs": 11.523,
+                "coeff_conversion": null
+              },
+              "volume_converti": 3287,
+              "energie": 37877,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": null,
+              "type_conso": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": null,
+              "date_fin_bordereau": null,
+              "nb_jour_gazier": null
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "GI151947"
+            },
+            "periode": {
+              "valeur": "2023-01",
+              "date_debut": "2023-01-01",
+              "date_fin": "2023-02-01"
+            },
+            "releve_debut": {
+              "date_releve": "2023-01-27T06:00:00+01:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 37141,
+                "horodate_Index": "2023-01-27T06:00:00+01:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-02-27T06:00:00+01:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 39985,
+                "horodate_Index": "2023-02-27T06:00:00+01:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2023-01-27T06:00:00+01:00",
+              "date_fin_consommation": "2023-02-27T06:00:00+01:00",
+              "flag_retour_zero": false,
+              "volume_brut": 2844,
+              "coeff_calcul": {
+                "coeff_pta": 1.288,
+                "valeur_pcs": 11.515,
+                "coeff_conversion": null
+              },
+              "volume_converti": 3662,
+              "energie": 42167,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": null,
+              "type_conso": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": null,
+              "date_fin_bordereau": null,
+              "nb_jour_gazier": null
+            },
+            "statut_restitution": null
+          }
+        ]
+      },
+      "no_right": {
+        "status": 403,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "periode": {
+            "valeur": null,
+            "date_debut": "2021-01-01",
+            "date_fin": "2021-10-15"
+          },
+          "releve_debut": null,
+          "releve_fin": null,
+          "consommation": null,
+          "statut_restitution": {
+            "code": "1000002",
+            "message": "Aucun droit d'accès pour tous les PCE en entrée."
+          }
+        }
+      },
+      "expired": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2023-01-01",
+              "date_fin": "2023-09-01"
+            },
+            "releve_debut": null,
+            "releve_fin": null,
+            "consommation": null,
+            "statut_restitution": {
+              "code": "1000001",
+              "message": "Votre droit d’accès sur ce PCE a expiré. Pour continuer à accéder aux données, vous devez faire une nouvelle demande d'accès et, le cas échéant, renouveler le consentement du titulaire."
+            }
+          }
+        ]
+      },
+      "obsolete": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2021-08-18",
+              "date_fin": "2023-08-17"
+            },
+            "releve_debut": null,
+            "releve_fin": null,
+            "consommation": null,
+            "statut_restitution": {
+              "code": "1000012",
+              "message": "GRDF a passé le droit d'accès à l'état obsolète."
+            }
+          }
+        ]
+      },
+      "revoked_holder": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2023-01-01",
+              "date_fin": "2023-02-01"
+            },
+            "releve_debut": null,
+            "releve_fin": null,
+            "consommation": null,
+            "statut_restitution": {
+              "code": "1000014",
+              "message": "Le client titulaire a révoqué son consentement, vous ne pouvez plus accéder aux données de ce PCE."
+            }
+          }
+        ]
+      },
+      "revoked_tiers": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": "2023",
+              "date_debut": null,
+              "date_fin": null
+            },
+            "releve_debut": null,
+            "releve_fin": null,
+            "consommation": null,
+            "statut_restitution": {
+              "code": "1000005",
+              "message": "Vous avez révoqué votre droit d'accès aux données de ce PCE."
+            }
+          }
+        ]
+      },
+      "stream_retry": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2021-08-18",
+              "date_fin": "2022-08-18"
+            },
+            "releve_debut": null,
+            "releve_fin": null,
+            "consommation": null,
+            "statut_restitution": {
+              "code": "2000100",
+              "message": "Le serveur a rencontré une erreur lors de l’exécution de la requête. Veuillez retenter votre appel sur la période mentionnée ci-dessus."
+            }
+          },
+          {
+            "pce": {
+              "id_pce": "07568885575102"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2022-08-18",
+              "date_fin": "2023-08-17"
+            },
+            "releve_debut": {
+              "date_releve": "2022-08-18T06:00:00+02:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Estimation",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 8641,
+                "horodate_Index": "2022-08-18T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-02-18T06:00:00+01:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Estimation",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 13271,
+                "horodate_Index": "2023-02-18T06:00:00+01:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2022-08-18T06:00:00+02:00",
+              "date_fin_consommation": "2023-02-18T06:00:00+01:00",
+              "flag_retour_zero": false,
+              "volume_brut": 4630,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": 11.19
+              },
+              "volume_converti": 0,
+              "energie": 51810,
+              "type_qualif_conso": "Estimé",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": null,
+              "type_conso": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": null,
+              "date_fin_bordereau": null,
+              "nb_jour_gazier": null
+            },
+            "statut_restitution": null
+          }
+        ]
+      },
+      "tech_error": {
+        "status": 500,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "periode": {
+            "valeur": null,
+            "date_debut": "2021-01-01",
+            "date_fin": "202-02-11"
+          },
+          "releve_debut": null,
+          "releve_fin": null,
+          "consommation": null,
+          "statut_restitution": {
+            "code": "2000000",
+            "message": "Le serveur a rencontré une erreur lors de l’exécution de la requête, veuillez réessayer ultérieurement."
+          }
+        }
+      },
+      "history_depth": {
+        "status": 400,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "periode": {
+            "valeur": null,
+            "date_debut": "2018-01-01",
+            "date_fin": "2021-10-15"
+          },
+          "releve_debut": null,
+          "releve_fin": null,
+          "consommation": null,
+          "statut_restitution": {
+            "code": "1000010",
+            "message": "Le paramètre 'date_debut' ne doit pas être antérieur à la date du jour - 5 ans."
+          }
+        }
+      },
+      "timeout": {
+        "timeout": true
+      },
+      "future_end": {
+        "status": 400,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "periode": {
+            "valeur": null,
+            "date_debut": "2023-02-26",
+            "date_fin": "2050-02-28"
+          },
+          "releve_debut": null,
+          "releve_fin": null,
+          "consommation": null,
+          "statut_restitution": {
+            "code": "1000016",
+            "message": "Le paramètre 'date_fin' doit être inférieur ou égal à la date du jour."
+          }
+        }
+      }
+    }
+  },
+  "consos_informatives": {
+    "default_scenario": "success_1M",
+    "ids": {
+      "47": "success_MM",
+      "89": "success_1M",
+      "55": "contract_expired",
+      "70": "revoked_holder",
+      "02": "hors_perimetre",
+      "30": "history_depth",
+      "16": "future_end",
+      "12": "no_right",
+      "54": "stream_retry",
+      "59": "tech_error",
+      "44": "timeout"
+    },
+    "scenarios": {
+      "success_MM": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2023-02-26",
+              "date_fin": "2023-02-28"
+            },
+            "releve_debut": {
+              "date_releve": "2023-02-26T06:00:00+01:00",
+              "index_brut_debut": {
+                "valeur_index": 39882,
+                "horodate_Index": "2023-02-26T06:00:00+01:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": null,
+                "horodate_Index": null
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-02-27T06:00:00+01:00",
+              "index_brut_fin": {
+                "valeur_index": 39984,
+                "horodate_Index": "2023-02-27T06:00:00+01:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": null,
+                "horodate_Index": null
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2023-02-26T06:00:00+01:00",
+              "date_fin_consommation": "2023-02-27T06:00:00+01:00",
+              "flag_retour_zero": false,
+              "volume_brut": 102,
+              "coeff_calcul": {
+                "coeff_pta": 1.288,
+                "valeur_pcs": 11.515,
+                "coeff_conversion": null
+              },
+              "volume_converti": 131,
+              "energie": 1513,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": "2023-02-26",
+              "type_conso": "Informative Journalier"
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "GI151947"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2023-02-26",
+              "date_fin": "2023-02-28"
+            },
+            "releve_debut": {
+              "date_releve": "2023-02-27T06:00:00+01:00",
+              "index_brut_debut": {
+                "valeur_index": 39984,
+                "horodate_Index": "2023-02-27T06:00:00+01:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": null,
+                "horodate_Index": null
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-02-28T06:00:00+01:00",
+              "index_brut_fin": {
+                "valeur_index": 40095,
+                "horodate_Index": "2023-02-28T06:00:00+01:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": null,
+                "horodate_Index": null
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2023-02-27T06:00:00+01:00",
+              "date_fin_consommation": "2023-02-28T06:00:00+01:00",
+              "flag_retour_zero": false,
+              "volume_brut": 110,
+              "coeff_calcul": {
+                "coeff_pta": 1.285,
+                "valeur_pcs": 11.472,
+                "coeff_conversion": null
+              },
+              "volume_converti": 141,
+              "energie": 1618,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Provisoire",
+              "journee_gaziere": "2023-02-27",
+              "type_conso": "Informative Journalier"
+            },
+            "statut_restitution": null
+          }
+        ]
+      },
+      "success_1M": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": "2023-09",
+              "date_debut": "2023-09-01",
+              "date_fin": "2023-10-01"
+            },
+            "releve_debut": {
+              "date_releve": "2023-08-31T06:00:00+02:00",
+              "index_brut_debut": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-08-31T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-08-31T06:00:00+02:00"
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-09-01T06:00:00+02:00",
+              "index_brut_fin": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-01T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-01T06:00:00+02:00"
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2023-08-31T06:00:00+02:00",
+              "date_fin_consommation": "2023-09-01T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 0,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": 11.22
+              },
+              "volume_converti": 0,
+              "energie": 0,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": "2023-08-31",
+              "type_conso": "Informative Journalier"
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": "2023-09",
+              "date_debut": "2023-09-01",
+              "date_fin": "2023-10-01"
+            },
+            "releve_debut": {
+              "date_releve": "2023-09-01T06:00:00+02:00",
+              "index_brut_debut": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-01T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-01T06:00:00+02:00"
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-09-02T06:00:00+02:00",
+              "index_brut_fin": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-02T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-02T06:00:00+02:00"
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2023-09-01T06:00:00+02:00",
+              "date_fin_consommation": "2023-09-02T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 0,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": 11.22
+              },
+              "volume_converti": 0,
+              "energie": 0,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": "2023-09-01",
+              "type_conso": "Informative Journalier"
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": "2023-09",
+              "date_debut": "2023-09-01",
+              "date_fin": "2023-10-01"
+            },
+            "releve_debut": {
+              "date_releve": "2023-09-02T06:00:00+02:00",
+              "index_brut_debut": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-02T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-02T06:00:00+02:00"
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-09-03T06:00:00+02:00",
+              "index_brut_fin": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-03T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-03T06:00:00+02:00"
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2023-09-02T06:00:00+02:00",
+              "date_fin_consommation": "2023-09-03T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 0,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": 11.22
+              },
+              "volume_converti": 0,
+              "energie": 0,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": "2023-09-02",
+              "type_conso": "Informative Journalier"
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": "2023-09",
+              "date_debut": "2023-09-01",
+              "date_fin": "2023-10-01"
+            },
+            "releve_debut": {
+              "date_releve": "2023-09-03T06:00:00+02:00",
+              "index_brut_debut": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-03T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-03T06:00:00+02:00"
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-09-04T06:00:00+02:00",
+              "index_brut_fin": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-04T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-04T06:00:00+02:00"
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2023-09-03T06:00:00+02:00",
+              "date_fin_consommation": "2023-09-04T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 0,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": 11.22
+              },
+              "volume_converti": 0,
+              "energie": 0,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": "2023-09-03",
+              "type_conso": "Informative Journalier"
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": "2023-09",
+              "date_debut": "2023-09-01",
+              "date_fin": "2023-10-01"
+            },
+            "releve_debut": {
+              "date_releve": "2023-09-04T06:00:00+02:00",
+              "index_brut_debut": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-04T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-04T06:00:00+02:00"
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-09-05T06:00:00+02:00",
+              "index_brut_fin": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-05T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-05T06:00:00+02:00"
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2023-09-04T06:00:00+02:00",
+              "date_fin_consommation": "2023-09-05T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 0,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": 11.22
+              },
+              "volume_converti": 0,
+              "energie": 0,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": "2023-09-04",
+              "type_conso": "Informative Journalier"
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": "2023-09",
+              "date_debut": "2023-09-01",
+              "date_fin": "2023-10-01"
+            },
+            "releve_debut": {
+              "date_releve": "2023-09-05T06:00:00+02:00",
+              "index_brut_debut": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-05T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-05T06:00:00+02:00"
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-09-06T06:00:00+02:00",
+              "index_brut_fin": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-06T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": "2023-09-06T06:00:00+02:00"
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2023-09-05T06:00:00+02:00",
+              "date_fin_consommation": "2023-09-06T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 0,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": 11.22
+              },
+              "volume_converti": 0,
+              "energie": 0,
+              "type_qualif_conso": "Mesuré",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": "2023-09-05",
+              "type_conso": "Informative Journalier"
+            },
+            "statut_restitution": null
+          }
+        ]
+      },
+      "contract_expired": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": "2023",
+              "date_debut": null,
+              "date_fin": null
+            },
+            "releve_debut": null,
+            "releve_fin": null,
+            "consommation": null,
+            "statut_restitution": {
+              "code": "1000002",
+              "message": "Votre contrat GRDF ADICT est expiré. Veuillez prendre contact avec GRDF pour le renouveler."
+            }
+          }
+        ]
+      },
+      "revoked_holder": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2023-02-26",
+              "date_fin": "2023-02-28"
+            },
+            "releve_debut": null,
+            "releve_fin": null,
+            "consommation": null,
+            "statut_restitution": {
+              "code": "1000014",
+              "message": "Le client titulaire a révoqué son consentement, vous ne pouvez plus accéder aux données de ce PCE."
+            }
+          }
+        ]
+      },
+      "hors_perimetre": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2023-02-26",
+              "date_fin": "2023-02-28"
+            },
+            "releve_debut": null,
+            "releve_fin": null,
+            "consommation": null,
+            "statut_restitution": {
+              "code": "1000010",
+              "message": "Le périmètre des données auxquelles vous avez accès pour ce PCE ne couvre pas les données de consommations informatives."
+            }
+          }
+        ]
+      },
+      "history_depth": {
+        "status": 400,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "periode": {
+            "valeur": null,
+            "date_debut": "2020-02-26",
+            "date_fin": "2023-02-28"
+          },
+          "releve_debut": null,
+          "releve_fin": null,
+          "consommation": null,
+          "statut_restitution": {
+            "code": "1000030",
+            "message": "Le paramètre 'date_debut' ne doit pas être antérieur à la date du jour - 3 ans."
+          }
+        }
+      },
+      "future_end": {
+        "status": 400,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "periode": {
+            "valeur": null,
+            "date_debut": "2023-02-26",
+            "date_fin": "2050-02-28"
+          },
+          "releve_debut": null,
+          "releve_fin": null,
+          "consommation": null,
+          "statut_restitution": {
+            "code": "1000016",
+            "message": "Le paramètre 'date_fin' doit être inférieur ou égal à la date du jour."
+          }
+        }
+      },
+      "no_right": {
+        "status": 403,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "periode": {
+            "valeur": null,
+            "date_debut": "2021-01-01",
+            "date_fin": "2021-10-15"
+          },
+          "releve_debut": null,
+          "releve_fin": null,
+          "consommation": null,
+          "statut_restitution": {
+            "code": "1000002",
+            "message": "Aucun droit d'accès pour tous les PCE en entrée."
+          }
+        }
+      },
+      "stream_retry": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2021-08-18",
+              "date_fin": "2022-08-18"
+            },
+            "releve_debut": null,
+            "releve_fin": null,
+            "consommation": null,
+            "statut_restitution": {
+              "code": "2000100",
+              "message": "Le serveur a rencontré une erreur lors de l’exécution de la requête. Veuillez retenter votre appel sur la période mentionnée ci-dessus."
+            }
+          },
+          {
+            "pce": {
+              "id_pce": "07568885575102"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2022-08-18",
+              "date_fin": "2023-08-17"
+            },
+            "releve_debut": {
+              "date_releve": "2022-08-18T06:00:00+02:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Estimation",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 8641,
+                "horodate_Index": "2022-08-18T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-02-18T06:00:00+01:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Estimation",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 13271,
+                "horodate_Index": "2023-02-18T06:00:00+01:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2022-08-18T06:00:00+02:00",
+              "date_fin_consommation": "2023-02-18T06:00:00+01:00",
+              "flag_retour_zero": false,
+              "volume_brut": 4630,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": 11.19
+              },
+              "volume_converti": 0,
+              "energie": 51810,
+              "type_qualif_conso": "Estimé",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": null,
+              "type_conso": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": null,
+              "date_fin_bordereau": null,
+              "nb_jour_gazier": null
+            },
+            "statut_restitution": null
+          }
+        ]
+      },
+      "tech_error": {
+        "status": 500,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "periode": {
+            "valeur": "2023",
+            "date_debut": null,
+            "date_fin": null
+          },
+          "releve_debut": null,
+          "releve_fin": null,
+          "consommation": null,
+          "statut_restitution": {
+            "code": "2000000",
+            "message": "Le serveur a rencontré une erreur lors de l’exécution de la requête, veuillez réessayer ultérieurement."
+          }
+        }
+      },
+      "timeout": {
+        "timeout": true
+      }
+    }
+  },
+  "injections_publiees": {
+    "default_scenario": "success_JJ",
+    "ids": {
+      "02": "right_inactive",
+      "50": "success_JJ",
+      "12": "no_right",
+      "54": "stream_retry",
+      "59": "tech_error",
+      "44": "timeout"
+    },
+    "scenarios": {
+      "success_JJ": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2023-07-01",
+              "date_fin": "2023-07-17"
+            },
+            "releve_debut": {
+              "date_releve": "2023-07-01T06:00:00+02:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 507548,
+                "horodate_Index": "2023-07-01T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 2258104,
+                "horodate_Index": "2023-07-01T06:00:00+02:00"
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-07-02T06:00:00+02:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 518926,
+                "horodate_Index": "2023-07-31T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 2307423,
+                "horodate_Index": "2023-07-31T06:00:00+02:00"
+              }
+            },
+            "injection": {
+              "date_debut_injection": "2023-07-01T06:00:00+02:00",
+              "date_fin_injection": "2023-07-02T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 514,
+              "coeff_calcul": {
+                "coeff_pta": 4.342,
+                "valeur_pcs": 10.76,
+                "coeff_conversion": null
+              },
+              "volume_converti": 2232,
+              "energie": 24016,
+              "type_qualif_injection": "Mesuré",
+              "sens_flux_gaz": "Production",
+              "statut_injection": "Définitive",
+              "journee_gaziere": "2023-07-01",
+              "type_injection": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": "2023-07-01T06:00:00+02:00",
+              "date_fin_bordereau": "2023-07-31T06:00:00+02:00",
+              "nb_jour_gazier": 31
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2023-07-01",
+              "date_fin": "2023-07-17"
+            },
+            "releve_debut": {
+              "date_releve": "2023-07-02T06:00:00+02:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 507548,
+                "horodate_Index": "2023-07-01T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 2258104,
+                "horodate_Index": "2023-07-01T06:00:00+02:00"
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-07-03T06:00:00+02:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 518926,
+                "horodate_Index": "2023-07-31T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 2307423,
+                "horodate_Index": "2023-07-31T06:00:00+02:00"
+              }
+            },
+            "injection": {
+              "date_debut_injection": "2023-07-02T06:00:00+02:00",
+              "date_fin_injection": "2023-07-03T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 493,
+              "coeff_calcul": {
+                "coeff_pta": 4.341,
+                "valeur_pcs": 10.762,
+                "coeff_conversion": null
+              },
+              "volume_converti": 2140,
+              "energie": 23031,
+              "type_qualif_injection": "Mesuré",
+              "sens_flux_gaz": "Production",
+              "statut_injection": "Définitive",
+              "journee_gaziere": "2023-07-02",
+              "type_injection": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": "2023-07-01T06:00:00+02:00",
+              "date_fin_bordereau": "2023-07-31T06:00:00+02:00",
+              "nb_jour_gazier": 31
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2023-07-01",
+              "date_fin": "2023-07-17"
+            },
+            "releve_debut": {
+              "date_releve": "2023-07-03T06:00:00+02:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 507548,
+                "horodate_Index": "2023-07-01T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 2258104,
+                "horodate_Index": "2023-07-01T06:00:00+02:00"
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-07-04T06:00:00+02:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 518926,
+                "horodate_Index": "2023-07-31T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 2307423,
+                "horodate_Index": "2023-07-31T06:00:00+02:00"
+              }
+            },
+            "injection": {
+              "date_debut_injection": "2023-07-03T06:00:00+02:00",
+              "date_fin_injection": "2023-07-04T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 418,
+              "coeff_calcul": {
+                "coeff_pta": 4.335,
+                "valeur_pcs": 10.761,
+                "coeff_conversion": null
+              },
+              "volume_converti": 1812,
+              "energie": 19499,
+              "type_qualif_injection": "Mesuré",
+              "sens_flux_gaz": "Production",
+              "statut_injection": "Définitive",
+              "journee_gaziere": "2023-07-03",
+              "type_injection": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": "2023-07-01T06:00:00+02:00",
+              "date_fin_bordereau": "2023-07-31T06:00:00+02:00",
+              "nb_jour_gazier": 31
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2023-07-01",
+              "date_fin": "2023-07-17"
+            },
+            "releve_debut": {
+              "date_releve": "2023-07-04T06:00:00+02:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 507548,
+                "horodate_Index": "2023-07-01T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 2258104,
+                "horodate_Index": "2023-07-01T06:00:00+02:00"
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-07-05T06:00:00+02:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 518926,
+                "horodate_Index": "2023-07-31T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 2307423,
+                "horodate_Index": "2023-07-31T06:00:00+02:00"
+              }
+            },
+            "injection": {
+              "date_debut_injection": "2023-07-04T06:00:00+02:00",
+              "date_fin_injection": "2023-07-05T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 383,
+              "coeff_calcul": {
+                "coeff_pta": 4.342,
+                "valeur_pcs": 10.758,
+                "coeff_conversion": null
+              },
+              "volume_converti": 1663,
+              "energie": 17891,
+              "type_qualif_injection": "Mesuré",
+              "sens_flux_gaz": "Production",
+              "statut_injection": "Définitive",
+              "journee_gaziere": "2023-07-04",
+              "type_injection": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": "2023-07-01T06:00:00+02:00",
+              "date_fin_bordereau": "2023-07-31T06:00:00+02:00",
+              "nb_jour_gazier": 31
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2023-07-01",
+              "date_fin": "2023-07-17"
+            },
+            "releve_debut": {
+              "date_releve": "2023-07-05T06:00:00+02:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 507548,
+                "horodate_Index": "2023-07-01T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 2258104,
+                "horodate_Index": "2023-07-01T06:00:00+02:00"
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-07-06T06:00:00+02:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 518926,
+                "horodate_Index": "2023-07-31T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 2307423,
+                "horodate_Index": "2023-07-31T06:00:00+02:00"
+              }
+            },
+            "injection": {
+              "date_debut_injection": "2023-07-05T06:00:00+02:00",
+              "date_fin_injection": "2023-07-06T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 337,
+              "coeff_calcul": {
+                "coeff_pta": 4.338,
+                "valeur_pcs": 10.831,
+                "coeff_conversion": null
+              },
+              "volume_converti": 1462,
+              "energie": 15835,
+              "type_qualif_injection": "Mesuré",
+              "sens_flux_gaz": "Production",
+              "statut_injection": "Définitive",
+              "journee_gaziere": "2023-07-05",
+              "type_injection": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": "2023-07-01T06:00:00+02:00",
+              "date_fin_bordereau": "2023-07-31T06:00:00+02:00",
+              "nb_jour_gazier": 31
+            },
+            "statut_restitution": null
+          },
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2023-07-01",
+              "date_fin": "2023-07-17"
+            },
+            "releve_debut": {
+              "date_releve": "2023-07-06T06:00:00+02:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 507548,
+                "horodate_Index": "2023-07-01T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 2258104,
+                "horodate_Index": "2023-07-01T06:00:00+02:00"
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-07-07T06:00:00+02:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Mesure",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 518926,
+                "horodate_Index": "2023-07-31T06:00:00+02:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 2307423,
+                "horodate_Index": "2023-07-31T06:00:00+02:00"
+              }
+            },
+            "injection": {
+              "date_debut_injection": "2023-07-06T06:00:00+02:00",
+              "date_fin_injection": "2023-07-07T06:00:00+02:00",
+              "flag_retour_zero": false,
+              "volume_brut": 459,
+              "coeff_calcul": {
+                "coeff_pta": 4.342,
+                "valeur_pcs": 10.781,
+                "coeff_conversion": null
+              },
+              "volume_converti": 1993,
+              "energie": 21487,
+              "type_qualif_injection": "Mesuré",
+              "sens_flux_gaz": "Production",
+              "statut_injection": "Définitive",
+              "journee_gaziere": "2023-07-06",
+              "type_injection": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": "2023-07-01T06:00:00+02:00",
+              "date_fin_bordereau": "2023-07-31T06:00:00+02:00",
+              "nb_jour_gazier": 31
+            },
+            "statut_restitution": null
+          }
+        ]
+      },
+      "right_inactive": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2023-07-01",
+              "date_fin": "2023-07-17"
+            },
+            "releve_debut": null,
+            "releve_fin": null,
+            "consommation": null,
+            "statut_restitution": {
+              "code": "1000002",
+              "message": "Aucun droit d'accès pour tous les PCE en entrée."
+            }
+          }
+        ]
+      },
+      "no_right": {
+        "status": 403,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "periode": {
+            "valeur": null,
+            "date_debut": "2021-01-01",
+            "date_fin": "2021-10-15"
+          },
+          "releve_debut": null,
+          "releve_fin": null,
+          "consommation": null,
+          "statut_restitution": {
+            "code": "1000002",
+            "message": "Aucun droit d'accès pour tous les PCE en entrée."
+          }
+        }
+      },
+      "stream_retry": {
+        "status": 200,
+        "ndjson": [
+          {
+            "pce": {
+              "id_pce": "{pce}"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2021-08-18",
+              "date_fin": "2022-08-18"
+            },
+            "releve_debut": null,
+            "releve_fin": null,
+            "consommation": null,
+            "statut_restitution": {
+              "code": "2000100",
+              "message": "Le serveur a rencontré une erreur lors de l’exécution de la requête. Veuillez retenter votre appel sur la période mentionnée ci-dessus."
+            }
+          },
+          {
+            "pce": {
+              "id_pce": "07568885575102"
+            },
+            "periode": {
+              "valeur": null,
+              "date_debut": "2022-08-18",
+              "date_fin": "2023-08-17"
+            },
+            "releve_debut": {
+              "date_releve": "2022-08-18T06:00:00+02:00",
+              "raison_releve": null,
+              "libelle_raison_releve": null,
+              "qualite_releve": "Estimation",
+              "statut_releve": "Normal",
+              "index_brut_debut": {
+                "valeur_index": 8641,
+                "horodate_Index": "2022-08-18T06:00:00+02:00"
+              },
+              "index_converti_debut": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "releve_fin": {
+              "date_releve": "2023-02-18T06:00:00+01:00",
+              "raison_releve": "RNO",
+              "libelle_raison_releve": "Relevé normal",
+              "qualite_releve": "Estimation",
+              "statut_releve": "Normal",
+              "index_brut_fin": {
+                "valeur_index": 13271,
+                "horodate_Index": "2023-02-18T06:00:00+01:00"
+              },
+              "index_converti_fin": {
+                "valeur_index": 0,
+                "horodate_Index": null
+              }
+            },
+            "consommation": {
+              "date_debut_consommation": "2022-08-18T06:00:00+02:00",
+              "date_fin_consommation": "2023-02-18T06:00:00+01:00",
+              "flag_retour_zero": false,
+              "volume_brut": 4630,
+              "coeff_calcul": {
+                "coeff_pta": null,
+                "valeur_pcs": null,
+                "coeff_conversion": 11.19
+              },
+              "volume_converti": 0,
+              "energie": 51810,
+              "type_qualif_conso": "Estimé",
+              "sens_flux_gaz": "Consommation",
+              "statut_conso": "Définitive",
+              "journee_gaziere": null,
+              "type_conso": "Publiée"
+            },
+            "bordereau_publication": {
+              "date_debut_bordereau": null,
+              "date_fin_bordereau": null,
+              "nb_jour_gazier": null
+            },
+            "statut_restitution": null
+          }
+        ]
+      },
+      "tech_error": {
+        "status": 500,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "periode": {
+            "valeur": null,
+            "date_debut": "2021-01-01",
+            "date_fin": "202-02-11"
+          },
+          "releve_debut": null,
+          "releve_fin": null,
+          "consommation": null,
+          "statut_restitution": {
+            "code": "2000000",
+            "message": "Le serveur a rencontré une erreur lors de l’exécution de la requête, veuillez réessayer ultérieurement."
+          }
+        }
+      },
+      "timeout": {
+        "timeout": true
+      },
+      "future_end": {
+        "status": 400,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "periode": {
+            "valeur": null,
+            "date_debut": "2023-02-26",
+            "date_fin": "2050-02-28"
+          },
+          "releve_debut": null,
+          "releve_fin": null,
+          "consommation": null,
+          "statut_restitution": {
+            "code": "1000016",
+            "message": "Le paramètre 'date_fin' doit être inférieur ou égal à la date du jour."
+          }
+        }
+      },
+      "history_depth": {
+        "status": 400,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "periode": {
+            "valeur": null,
+            "date_debut": "2018-01-01",
+            "date_fin": "2021-10-15"
+          },
+          "releve_debut": null,
+          "releve_fin": null,
+          "consommation": null,
+          "statut_restitution": {
+            "code": "1000010",
+            "message": "Le paramètre 'date_debut' ne doit pas être antérieur à la date du jour - 5 ans."
+          }
+        }
+      }
+    }
+  },
+  "donnees_contractuelles": {
+    "default_scenario": "success",
+    "ids": {
+      "17": "success",
+      "02": "hors_perimetre",
+      "12": "no_right",
+      "59": "tech_error",
+      "44": "timeout"
+    },
+    "scenarios": {
+      "success": {
+        "status": 200,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "donnees_contractuelles": {
+            "date_mes": "2021-08-02",
+            "tarif_acheminement": "T1",
+            "date_publication": "2022-06-14",
+            "consommation_journaliere_plafond": null,
+            "car": {
+              "car_actuelle": "2667",
+              "car_future": "2008"
+            },
+            "cja": {
+              "cja": null,
+              "cja_journaliere": null,
+              "cja_mensuelle": null
+            },
+            "profil": {
+              "date_debut_profil_type_actuel": "2023-04-14",
+              "date_fin_profil_type_actuel": "9999-12-31",
+              "profil_type_actuel": "P011",
+              "profil_type_futur": null
+            },
+            "modulation": {
+              "modulation_n_1": null,
+              "modulation_n_2": null,
+              "modulation_n_3": null,
+              "assiette": null
+            }
+          },
+          "statut_restitution": null
+        }
+      },
+      "hors_perimetre": {
+        "status": 200,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "donnees_contractuelles": null,
+          "statut_restitution": {
+            "code": "1000020",
+            "message": "Le périmètre des données auxquelles vous avez accès pour ce PCE ne couvre pas les données contractuelles."
+          }
+        }
+      },
+      "no_right": {
+        "status": 403,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "periode": {
+            "valeur": null,
+            "date_debut": "2021-01-01",
+            "date_fin": "2021-10-15"
+          },
+          "releve_debut": null,
+          "releve_fin": null,
+          "consommation": null,
+          "statut_restitution": {
+            "code": "1000002",
+            "message": "Aucun droit d'accès pour tous les PCE en entrée."
+          }
+        }
+      },
+      "tech_error": {
+        "status": 500,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "periode": {
+            "valeur": null,
+            "date_debut": "2021-01-01",
+            "date_fin": "202-02-11"
+          },
+          "releve_debut": null,
+          "releve_fin": null,
+          "consommation": null,
+          "statut_restitution": {
+            "code": "2000000",
+            "message": "Le serveur a rencontré une erreur lors de l’exécution de la requête, veuillez réessayer ultérieurement."
+          }
+        }
+      },
+      "timeout": {
+        "timeout": true
+      }
+    }
+  },
+  "donnees_techniques": {
+    "default_scenario": "success",
+    "ids": {
+      "02": "success",
+      "55": "hors_perimetre",
+      "12": "no_right",
+      "59": "tech_error",
+      "44": "timeout"
+    },
+    "scenarios": {
+      "success": {
+        "status": 200,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "donnees_techniques": {
+            "situation_compteur": {
+              "numero_rue": "6",
+              "nom_rue": "RUE CONDORCET",
+              "complement_adresse": "IMMEUBLE | IMMEUBLE",
+              "code_postal": "75009",
+              "commune": "PARIS"
+            },
+            "caracteristiques_compteur": {
+              "frequence": "6M",
+              "client_sensible_mig": "Non",
+              "code_calibre": "G6",
+              "code_debit": "10",
+              "code_debit_normalise": null,
+              "pression_livraison": "0.021",
+              "matricule_compteur": "117"
+            },
+            "pitd": {
+              "identifiant_pitd": "GD1057",
+              "libelle_pitd": "PARIS"
+            },
+            "regime_propriete": {
+              "regime_propriete_compteur": "Faisant partie intégrante du Réseau de Distribution",
+              "regime_propriete_convertisseur": null,
+              "regime_propriete_poste": null,
+              "regime_propriete_enregistreur": null
+            }
+          },
+          "statut_restitution": null
+        }
+      },
+      "hors_perimetre": {
+        "status": 200,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "donnees_techniques": null,
+          "statut_restitution": {
+            "code": "1000021",
+            "message": "Le périmètre des données auxquelles vous avez accès pour ce PCE ne couvre pas les données techniques."
+          }
+        }
+      },
+      "no_right": {
+        "status": 403,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "periode": {
+            "valeur": null,
+            "date_debut": "2021-01-01",
+            "date_fin": "2021-10-15"
+          },
+          "releve_debut": null,
+          "releve_fin": null,
+          "consommation": null,
+          "statut_restitution": {
+            "code": "1000002",
+            "message": "Aucun droit d'accès pour tous les PCE en entrée."
+          }
+        }
+      },
+      "tech_error": {
+        "status": 500,
+        "json": {
+          "pce": {
+            "id_pce": "{pce}"
+          },
+          "periode": {
+            "valeur": null,
+            "date_debut": "2021-01-01",
+            "date_fin": "202-02-11"
+          },
+          "releve_debut": null,
+          "releve_fin": null,
+          "consommation": null,
+          "statut_restitution": {
+            "code": "2000000",
+            "message": "Le serveur a rencontré une erreur lors de l’exécution de la requête, veuillez réessayer ultérieurement."
+          }
+        }
+      },
+      "timeout": {
+        "timeout": true
+      }
+    }
+  },
+  "droit_acces": {
+    "default_scenario": "created",
+    "ids": {
+      "17": "created",
+      "89": "pending_proof",
+      "56": "contract_expired",
+      "59": "already_exists",
+      "12": "cp_mismatch",
+      "99": "unknown_pce",
+      "88": "tech_error",
+      "44": "timeout"
+    },
+    "scenarios": {
+      "created": {
+        "status": 201,
+        "json": {
+          "code_statut_traitement": "0000000002",
+          "message_retour_traitement": "La demande d'accès est en attente de la validation du titulaire du PCE.",
+          "id_pce": "{pce}",
+          "role_tiers": "AUTORISE_CONTRAT_FOURNITURE",
+          "id_droit_acces": "90494e79-bfee-474e-888a-ea653f48cac6",
+          "etat_droit_acces": "A valider",
+          "date_creation_droit_acces": "2023-10-20 12:02:26",
+          "nom_titulaire": "Test 1",
+          "code_postal": "13400",
+          "parcours": "TIERS_DIRECT",
+          "courriel_titulaire": "bas_grdf_adict@yopmail.com",
+          "perim_donnees_contractuelles": "Vrai",
+          "perim_donnees_techniques": "Vrai",
+          "perim_donnees_informatives": "Vrai",
+          "perim_donnees_publiees": "Vrai",
+          "date_debut_droit_acces": "2023-10-20",
+          "date_fin_droit_acces": "2024-10-20",
+          "perim_donnees_conso_debut": "2021-01-01",
+          "perim_donnees_conso_fin": "2023-06-30",
+          "numero_telephone_mobile_titulaire": "0699999999"
+        }
+      },
+      "pending_proof": {
+        "status": 201,
+        "json": {
+          "code_statut_traitement": "0000000000",
+          "message_retour_traitement": "Le droit d'accès est créé ; une preuve est attendue sous 28 jours.",
+          "id_pce": "{pce}",
+          "role_tiers": "AUTORISE_CONTRAT_FOURNITURE",
+          "id_droit_acces": "34ed04b3-1371-4418-93fe-0467760c7919",
+          "etat_droit_acces": "Active",
+          "date_creation_droit_acces": "2023-10-20 12:02:26",
+          "nom_titulaire": "Test 1",
+          "code_postal": "13400",
+          "parcours": "TIERS_DIRECT",
+          "courriel_titulaire": "bas_grdf_adict@yopmail.com",
+          "perim_donnees_contractuelles": "Vrai",
+          "perim_donnees_techniques": "Vrai",
+          "perim_donnees_informatives": "Vrai",
+          "perim_donnees_publiees": "Vrai",
+          "date_debut_droit_acces": "2023-10-20",
+          "date_fin_droit_acces": "2024-10-20",
+          "perim_donnees_conso_debut": "2021-01-01",
+          "perim_donnees_conso_fin": "2023-06-30",
+          "numero_telephone_mobile_titulaire": "0699999999"
+        }
+      },
+      "already_exists": {
+        "status": 409,
+        "json": {
+          "code_statut_traitement": "1000000003",
+          "message_retour_traitement": "Un droit d'accès existe déjà."
+        }
+      },
+      "contract_expired": {
+        "status": 409,
+        "json": {
+          "code_statut_traitement": "1000000004",
+          "message_retour_traitement": "Le contrat de fourniture de gaz est échu."
+        }
+      },
+      "cp_mismatch": {
+        "status": 409,
+        "json": {
+          "code_statut_traitement": "1000000005",
+          "message_retour_traitement": "Le code postal ne correspond pas à l'adresse du PCE."
+        }
+      },
+      "unknown_pce": {
+        "status": 404,
+        "json": {
+          "code_statut_traitement": "1000000006",
+          "message_retour_traitement": "Le PCE est inconnu."
+        }
+      },
+      "tech_error": {
+        "status": 500,
+        "json": {
+          "code_statut_traitement": "2000000001",
+          "message_retour_traitement": "Une erreur technique est survenue."
+        }
+      },
+      "timeout": {
+        "timeout": true
+      }
+    }
+  },
+  "droits_acces": {
+    "default_scenario": "list",
+    "ids": {},
+    "scenarios": {
+      "list": {
+        "status": 200,
+        "ndjson": [
+          {
+            "id_droit_acces": "90494e79-bfee-474e-888a-ea653f48cac6",
+            "id_pce": "09999999900617",
+            "role_tiers": "AUTORISE_CONTRAT_FOURNITURE",
+            "raison_sociale_du_tiers": "Ignorer_Test_GRDF_6",
+            "nom_titulaire": "Test 1",
+            "courriel_titulaire": "bas_grdf_adict@yopmail.com",
+            "code_postal": "13400",
+            "perim_donnees_contractuelles": "Vrai",
+            "perim_donnees_techniques": "Vrai",
+            "perim_donnees_informatives": "Vrai",
+            "perim_donnees_publiees": "Vrai",
+            "date_creation": "2023-10-20 12:02:26",
+            "etat_droit_acces": "Active",
+            "date_revocation": null,
+            "source_revocation": null,
+            "date_passage_a_obsolete": null,
+            "source_passage_a_obsolete": null,
+            "date_passage_a_refuse": null,
+            "date_debut_droit_acces": "2023-10-20",
+            "date_fin_droit_acces": "2024-10-20",
+            "perim_donnees_conso_debut": "2021-01-01",
+            "perim_donnees_conso_fin": "2023-06-30",
+            "source_passage_a_refuse": null,
+            "parcours": "TIERS_DIRECT",
+            "statut_controle_preuve": "Preuve en attente",
+            "date_limite_transmission_preuve": "2023-11-17",
+            "numero_telephone_mobile_titulaire": "0699999999"
+          },
+          {
+            "id_droit_acces": "34ed04b3-1371-4418-93fe-0467760c7919",
+            "id_pce": "09999999975102",
+            "role_tiers": "AUTORISE_CONTRAT_FOURNITURE",
+            "raison_sociale_du_tiers": "Ignorer_Test_GRDF_6",
+            "nom_titulaire": "Test 2",
+            "courriel_titulaire": "bas_grdf_adict@yopmail.com",
+            "code_postal": "75008",
+            "perim_donnees_contractuelles": "Faux",
+            "perim_donnees_techniques": "Vrai",
+            "perim_donnees_informatives": "Faux",
+            "perim_donnees_publiees": "Vrai",
+            "date_creation": "2023-10-20 12:16:51",
+            "etat_droit_acces": "Active",
+            "date_revocation": null,
+            "source_revocation": null,
+            "date_passage_a_obsolete": null,
+            "source_passage_a_obsolete": null,
+            "date_passage_a_refuse": null,
+            "date_debut_droit_acces": "2023-10-20",
+            "date_fin_droit_acces": "2024-10-20",
+            "perim_donnees_conso_debut": "2021-11-15",
+            "perim_donnees_conso_fin": "2024-11-01",
+            "source_passage_a_refuse": null,
+            "parcours": "TIERS_DIRECT",
+            "statut_controle_preuve": "Preuve en cours de vérification",
+            "date_limite_transmission_preuve": null,
+            "numero_telephone_mobile_titulaire": null
+          },
+          {
+            "id_droit_acces": "350eab61-2992-4566-8094-51d5d3dfb9c7",
+            "id_pce": "GI999055",
+            "role_tiers": "AUTORISE_CONTRAT_FOURNITURE",
+            "raison_sociale_du_tiers": "Ignorer_Test_GRDF_6",
+            "raison_sociale_du_titulaire": "Test 3",
+            "courriel_titulaire": "bas_grdf_adict@yopmail.com",
+            "code_postal": "18200",
+            "perim_donnees_contractuelles": "Vrai",
+            "perim_donnees_techniques": "Faux",
+            "perim_donnees_informatives": "Vrai",
+            "perim_donnees_publiees": "Vrai",
+            "date_creation": "2023-10-20 12:21:00",
+            "etat_droit_acces": "Active",
+            "date_revocation": null,
+            "source_revocation": null,
+            "date_passage_a_obsolete": null,
+            "source_passage_a_obsolete": null,
+            "date_passage_a_refuse": null,
+            "date_debut_droit_acces": "2023-10-20",
+            "date_fin_droit_acces": "2024-10-10",
+            "perim_donnees_conso_debut": "2022-05-01",
+            "perim_donnees_conso_fin": "2024-05-01",
+            "source_passage_a_refuse": null,
+            "parcours": "TIERS_DIRECT",
+            "statut_controle_preuve": null,
+            "date_limite_transmission_preuve": null,
+            "numero_telephone_mobile_titulaire": "0699999999"
+          },
+          {
+            "id_droit_acces": "7abc5f41-2d4e-4faf-be27-63aa62032546",
+            "id_pce": "GI999947",
+            "role_tiers": "AUTORISE_CONTRAT_FOURNITURE",
+            "raison_sociale_du_tiers": "Ignorer_Test_GRDF_6",
+            "raison_sociale_du_titulaire": "Test 4",
+            "courriel_titulaire": "bas_grdf_adict@yopmail.com",
+            "code_postal": "76300",
+            "perim_donnees_contractuelles": "Vrai",
+            "perim_donnees_techniques": "Vrai",
+            "perim_donnees_informatives": "Vrai",
+            "perim_donnees_publiees": "Vrai",
+            "date_creation": "2023-10-20 12:24:42",
+            "etat_droit_acces": "Active",
+            "date_revocation": null,
+            "source_revocation": null,
+            "date_passage_a_obsolete": null,
+            "source_passage_a_obsolete": null,
+            "date_passage_a_refuse": null,
+            "date_debut_droit_acces": "2023-10-20",
+            "date_fin_droit_acces": "2024-10-20",
+            "perim_donnees_conso_debut": "2022-01-01",
+            "perim_donnees_conso_fin": "2024-12-31",
+            "source_passage_a_refuse": null,
+            "parcours": "TIERS_DIRECT",
+            "statut_controle_preuve": null,
+            "date_limite_transmission_preuve": null,
+            "numero_telephone_mobile_titulaire": null
+          },
+          {
+            "code_statut_traitement": "0000000000",
+            "message_retour_traitement": "L'opération s'est déroulée avec succès."
+          }
+        ]
+      }
+    }
+  },
+  "revocation": {
+    "default_scenario": "ok",
+    "ids": {
+      "b0": "not_found",
+      "ff": "timeout"
+    },
+    "scenarios": {
+      "ok": {
+        "status": 200,
+        "json": {
+          "code_statut_traitement": "0000000000",
+          "message_retour_traitement": "L'opération s'est déroulée avec succès."
+        }
+      },
+      "not_found": {
+        "status": 404,
+        "json": {
+          "code_statut_traitement": "1000000001",
+          "message_retour_traitement": "Aucun droit d'accès trouvé."
+        }
+      },
+      "timeout": {
+        "timeout": true
+      }
+    }
+  },
+  "preuves": {
+    "default_scenario": "ok",
+    "ids": {
+      "20": "too_big",
+      "21": "bad_format",
+      "b0": "not_found",
+      "ff": "timeout"
+    },
+    "scenarios": {
+      "ok": {
+        "status": 200,
+        "json": {
+          "code_statut_traitement": "0000000000",
+          "message_retour_traitement": "L'opération s'est déroulée avec succès."
+        }
+      },
+      "too_big": {
+        "status": 409,
+        "json": {
+          "code_statut_traitement": "2000000005",
+          "message_retour_traitement": "La taille maximale autorisée de 4Mo d'une ou plusieurs preuves est dépassée."
+        }
+      },
+      "bad_format": {
+        "status": 409,
+        "json": {
+          "code_statut_traitement": "2000000002",
+          "message_retour_traitement": "Une ou plusieurs preuves ne possèdent pas un format autorisé."
+        }
+      },
+      "not_found": {
+        "status": 404,
+        "json": {
+          "code_statut_traitement": "1000000001",
+          "message_retour_traitement": "Aucun droit d'accès trouvé."
+        }
+      },
+      "timeout": {
+        "timeout": true
+      }
+    }
+  }
+}

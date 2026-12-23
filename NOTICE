@@ -1,0 +1,85 @@
+IPPER backend
+Copyright (c) 2026 SASU FNCCR
+
+The IPPER code is released under the MIT licence (see LICENSE). This file lists
+the third-party material it ships with, and the terms under which it does.
+Update it when a third-party file is added to or removed from the repository.
+Entries marked "Not in the public copy" describe files of the development
+repository that the public copy (FNCCR-ACTEE/ipper-back-public) leaves out.
+
+The name IPPER and the IPPER logos (deployment/review/index/img/ and
+app/mcp/assets/ipper-logo.svg) are not covered by the MIT licence. The
+deployment/review/ logos are not in the public copy.
+
+================================================================================
+1. Third-party files in this repository
+================================================================================
+
+DM Sans
+  File:      deployment/review/index/fonts/DMSans-latin.woff2 (latin subset)
+  Copyright: Copyright 2014 The DM Sans Project Authors
+             (https://github.com/googlefonts/dm-fonts)
+  Licence:   SIL Open Font License 1.1 (OFL-1.1),
+             deployment/review/index/fonts/OFL.txt
+  Status:    Not in the public copy.
+
+Familjen Grotesk
+  File:      deployment/review/index/fonts/FamiljenGrotesk-latin.woff2 (latin subset)
+  Copyright: Copyright 2021 The Familjen Grotesk Project Authors
+             (https://github.com/Familjen-Sthlm/Familjen-Grotesk)
+  Licence:   SIL Open Font License 1.1 (OFL-1.1),
+             deployment/review/index/fonts/OFL.txt
+  Status:    Not in the public copy.
+
+Weather stations and degree-day normals
+  File:      app/db/data/dju/stations_meteo_annexe3.xlsx
+  Sources:   - list of the reference weather stations: annex III of the French
+               arrêté du 10 avril 2020 (Legifrance LEGIARTI000052221695),
+               an official text;
+             - station metadata and degree-days computed from Météo-France,
+               « Données climatologiques de base - quotidiennes »
+               (meteo.data.gouv.fr / data.gouv.fr).
+  Licence:   Météo-France data: Licence Ouverte / Open Licence 2.0 (Etalab).
+
+Communes covered by the loi littoral
+  File:      app/db/data/dju/communes_loi_littoral.xlsx
+  Source:    Ministère de la Transition écologique / Observatoire des
+             territoires, « Listes des communes de la loi littoral »
+             (data.gouv.fr), Internet Archive copy of 2017-09-24; details in
+             the `source` sheet of the file.
+  Licence:   Licence Ouverte / Open Licence 2.0 (Etalab).
+
+State services (SIRENE extract)
+  File:      app/db/data/organisme_exclu/services_etat.csv
+  Source:    INSEE, Sirene database, establishment file (StockEtablissement)
+             (data.gouv.fr / api.insee.fr), extract of 2025-12.
+  Licence:   Licence Ouverte / Open Licence 2.0 (Etalab).
+
+State operators
+  File:      app/db/data/organisme_exclu/operateurs_etat.csv
+  Source:    list of the State operators annexed to the French finance bill
+             (projet de loi de finances, « Opérateurs de l'État » annex), an
+             official public document, with the SIREN of each operator.
+
+Enedis SGE service definitions
+  Files:     app/integrations/enedis/wsdl/ (WSDL and XSD, including the W3C
+             SOAP envelope schema W3C.SoapEnv.xsd)
+  Copyright: Enedis; SOAP envelope schema: W3C.
+  Licence:   supplied to IPPER by Enedis for the SGE web services. Their
+             redistribution rights are under review in a dedicated ticket;
+             they are NOT covered by the MIT licence.
+  Status:    Not in the public copy.
+
+================================================================================
+2. Python dependencies
+================================================================================
+
+The Python packages IPPER depends on are not part of this repository. They are
+pinned in uv.lock and installed from PyPI, each under its own licence; every
+installed package keeps its licence, copyright and NOTICE files in its
+.dist-info directory, including in the production image.
+
+Some are under a weak copyleft licence, compatible with their use as
+unmodified dependencies: psycopg (LGPL-3.0-only), svglib
+(LGPL-3.0-or-later) and certifi (MPL-2.0). Their source code is available on
+PyPI.

@@ -1,0 +1,18 @@
+# Preferred editor configuration file for the project is .vscode/settings.json
+# This file is provided for compatibility with other editors that support EditorConfig (https://editorconfig.org)
+# Important: these settings should be aligned with other configuration files (ruff.toml, .gitattributes, .vscode/settings.json, etc.)
+root = true
+
+[*]
+end_of_line = lf
+charset = utf-8
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[Makefile]
+indent_style = tab
+
+[*.{yml,yaml,json}]
+indent_size = 2

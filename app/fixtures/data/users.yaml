@@ -1,0 +1,209 @@
+# Comptes de test IPPER (fictifs, domaine @example.org)
+#
+# Chargés par `make update-users` (upsert par e-mail) et `make init-users`.
+# Connexion locale : le Keycloak du compose (OIDC_PROVIDER_NAME=Keycloak, mot de passe « ipper »),
+# dont le realm app/config/keycloak/ipper-realm.json reprend ces comptes (un test
+# vérifie qu'ils restent alignés : tout ajout ici va aussi dans le realm), ou le
+# lien magique, écrit en ENVIRONMENT=local dans les logs du worker (`make flogs-worker`).
+#
+# Les comptes passent `is_active: true`, même en attente : le lien magique refuse
+# un compte inactif, alors qu'un vrai nouvel arrivant ProConnect est créé inactif.
+#
+# SIRET fictifs : les 9 premiers chiffres (SIREN) décident du parcours.
+# - 219400801… : Vincennes, rôles vérifiés contre le SIREN de l'organisme.
+# - 999999999… : absent des organismes publics, l'utilisateur est « privé ».
+#
+# Vos comptes réels se mettent dans app/fixtures/data/users.local.yaml (non suivi,
+# même format, voir users.local.yaml.example) : il est chargé après ce fichier.
+
+version: "4.0"
+description: "Comptes de test IPPER par rôle (fictifs)"
+updated_at: "2026-12-15"
+
+users:
+  # --- Rôles globaux (toutes les collectivités) ---
+
+  - email: "ipper-admin@example.org"
+    personal_info:
+      prenom: "Ipper"
+      nom: "Admin"
+      siret: "21940080100010"
+    permissions:
+      is_active: true
+      is_pending: false
+    roles:
+      - role: "ipper_admin"
+
+  - email: "ipper-editor@example.org"
+    personal_info:
+      prenom: "Ipper"
+      nom: "Editor"
+      siret: "21940080100010"
+    permissions:
+      is_active: true
+      is_pending: false
+    roles:
+      - role: "ipper_editor"
+
+  # --- Rôles sur Vincennes, le seul organisme local avec des sites et des bâtiments ---
+
+  # Administrateur de plusieurs organismes (cas multi-organismes)
+  - email: "admin@example.org"
+    personal_info:
+      prenom: "Admin"
+      nom: "Vincennes"
+      siret: "21940080100010"
+    permissions:
+      is_active: true
+      is_pending: false
+    roles:
+      - op_name: "Vincennes"
+        role: "admin"
+      - op_name: "Malakoff"
+        role: "admin"
+      - op_name: "Ile-de-France"
+        role: "admin"
+
+  - email: "editor@example.org"
+    personal_info:
+      prenom: "Editor"
+      nom: "Vincennes"
+      siret: "21940080100010"
+    permissions:
+      is_active: true
+      is_pending: false
+    roles:
+      - op_name: "Vincennes"
+        role: "editor"
+      - op_name: "Malakoff"
+        role: "editor"
+
+  - email: "reader@example.org"
+    personal_info:
+      prenom: "Reader"
+      nom: "Vincennes"
+      siret: "21940080100010"
+    permissions:
+      is_active: true
+      is_pending: false
+    roles:
+      - op_name: "Vincennes"
+        role: "reader"
+
+  - email: "editor-sites-pdl@example.org"
+    personal_info:
+      prenom: "EditorSitesPdl"
+      nom: "Vincennes"
+      siret: "21940080100010"
+    permissions:
+      is_active: true
+      is_pending: false
+    roles:
+      - op_name: "Vincennes"
+        role: "editor_sites_pdl"
+
+  - email: "editor-eclairage-pdl@example.org"
+    personal_info:
+      prenom: "EditorEclairagePdl"
+      nom: "Vincennes"
+      siret: "21940080100010"
+    permissions:
+      is_active: true
+      is_pending: false
+    roles:
+      - op_name: "Vincennes"
+        role: "editor_eclairage_pdl"
+
+  - email: "editor-vehicules@example.org"
+    personal_info:
+      prenom: "EditorVehicules"
+      nom: "Vincennes"
+      siret: "21940080100010"
+    permissions:
+      is_active: true
+      is_pending: false
+    roles:
+      - op_name: "Vincennes"
+        role: "editor_vehicules"
+
+  - email: "editor-sites-pdl-eclairage@example.org"
+    personal_info:
+      prenom: "EditorSitesPdlEclairage"
+      nom: "Vincennes"
+      siret: "21940080100010"
+    permissions:
+      is_active: true
+      is_pending: false
+    roles:
+      - op_name: "Vincennes"
+        role: "editor_sites_pdl_eclairage"
+
+  - email: "editor-sites-pdl-vehicules@example.org"
+    personal_info:
+      prenom: "EditorSitesPdlVehicules"
+      nom: "Vincennes"
+      siret: "21940080100010"
+    permissions:
+      is_active: true
+      is_pending: false
+    roles:
+      - op_name: "Vincennes"
+        role: "editor_sites_pdl_vehicules"
+
+  # --- Comptes en attente et comptes privés (SIREN absent des organismes publics) ---
+
+  # Agent de Vincennes sans rôle : s'auto-active sur son organisme (SIREN identique)
+  - email: "nouveau@example.org"
+    personal_info:
+      prenom: "Nouveau"
+      nom: "Vincennes"
+      siret: "21940080100010"
+    permissions:
+      is_active: true
+      is_pending: true
+    roles: []
+
+  # Utilisateur privé sans rôle : parcours de demande d'accès d'un privé
+  - email: "prive@example.org"
+    personal_info:
+      prenom: "Prive"
+      nom: "Prestataire"
+      siret: "99999999900010"
+    permissions:
+      is_active: true
+      is_pending: true
+    roles: []
+
+  # Prestataire privé à qui l'admin de Vincennes a donné un rôle
+  - email: "prive-editor@example.org"
+    personal_info:
+      prenom: "PriveEditor"
+      nom: "Prestataire"
+      siret: "99999999900010"
+    permissions:
+      is_active: true
+      is_pending: false
+    roles:
+      - op_name: "Vincennes"
+        role: "editor"
+
+  # --- Compte technique des tests E2E (back et front) ---
+
+  # Jeton généré par make test-e2e-prepare et la CI e2e d'ipper-front : garder
+  # l'e-mail et les rôles alignés avec ces deux appelants.
+  - email: "e2e-user@example.org"
+    personal_info:
+      prenom: "E2E"
+      nom: "USER"
+      siret: "21940080100010"
+    permissions:
+      is_active: true
+      is_pending: false
+    roles:
+      - role: "ipper_admin"
+      - op_name: "Vincennes"
+        role: "admin"
+      - op_name: "Malakoff"
+        role: "editor"
+      - op_name: "Ile-de-France"
+        role: "admin"

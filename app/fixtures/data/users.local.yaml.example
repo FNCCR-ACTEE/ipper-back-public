@@ -1,0 +1,19 @@
+# Copy to users.local.yaml (git-ignored) to keep your real accounts on a fresh
+# database: `make update-users` loads it after users.yaml, same format.
+# The e-mail must be the one ProConnect returns (or the one you type for a magic link).
+# Never use an @example.org address here: make backup-db keeps every @example.org
+# account in the committed dump, with the name and SIRET you put below.
+
+users:
+  - email: "prenom.nom@votre-organisme.fr"
+    personal_info:
+      prenom: "Prénom"
+      nom: "Nom"
+      siret: "21940080100010"
+    permissions:
+      is_active: true
+      is_pending: false
+    roles:
+      - role: "ipper_admin"
+      - op_name: "Vincennes"
+        role: "admin"

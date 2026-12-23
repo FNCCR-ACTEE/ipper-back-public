@@ -1,0 +1,214 @@
+objects:
+  # PDL_00007 Electricite — batiments mode, split 50/50 sur Bâtiments A & B
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000007-0000-0000-0000-00000000000a
+      pdl_id: b312eed1-555b-4d85-b213-8c4ea3eaf90e
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: e98e435f-337e-470e-a5de-def7e2f6fc0e
+      percentage: 50
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000007-0000-0000-0000-00000000000b
+      pdl_id: b312eed1-555b-4d85-b213-8c4ea3eaf90e
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: 2a87da98-9822-48df-b6aa-c3ad5e86e28f
+      percentage: 50
+
+  # PDL_00008 Gaz Naturel — batiments mode, split 30/30/40 sur Bâtiments A, B, C
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000008-0000-0000-0000-00000000000a
+      pdl_id: 2f272dd9-9fd8-4390-8c60-997c0891a532
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: e98e435f-337e-470e-a5de-def7e2f6fc0e
+      percentage: 30
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000008-0000-0000-0000-00000000000b
+      pdl_id: 2f272dd9-9fd8-4390-8c60-997c0891a532
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: 2a87da98-9822-48df-b6aa-c3ad5e86e28f
+      percentage: 30
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000008-0000-0000-0000-00000000000c
+      pdl_id: 2f272dd9-9fd8-4390-8c60-997c0891a532
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: 2da5d2c1-7cef-4872-838c-c7830d310718
+      percentage: 40
+
+  # PDL_00009 RCU — sites mode 100%
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000009-0000-0000-0000-00000000000a
+      pdl_id: ebccc5ab-abc2-45ca-a548-b472e2d69e70
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+
+  # PDL_00010 RFU — batiments mode 100% sur Bâtiment D
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000010-0000-0000-0000-00000000000a
+      pdl_id: cadb204d-5fd3-4c0c-b776-a1579e37e732
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: 5e173cb2-9efd-433b-ab47-553615d5f15b
+      percentage: 100
+
+  # PDL_00011 Plaquettes Industrie — sites mode 100%
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000011-0000-0000-0000-00000000000a
+      pdl_id: 9b5b6337-e349-41d5-8c17-5a1012ae8625
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+
+  # PDL_00012 Plaquettes Forestières — sites mode 100%
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000012-0000-0000-0000-00000000000a
+      pdl_id: f679d911-6c73-44b1-a510-e5b48e9daa54
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+
+  # PDL_00013 Pellets — sites mode 100%
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000013-0000-0000-0000-00000000000a
+      pdl_id: 9d8d4a26-f3ea-42b8-a41c-7117bf41787e
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+
+  # PDL_00014 Bois Bûches — sites mode 100%
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000014-0000-0000-0000-00000000000a
+      pdl_id: a94eb47a-3d05-4098-9247-b8991916f481
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+
+  # PDL_00015 Gaz Naturel Liquéfié — batiments mode 100% sur Bâtiment E
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000015-0000-0000-0000-00000000000a
+      pdl_id: cdf97d67-a3eb-4388-8f72-f6c103009ba0
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: da1f28db-2b53-436d-87f5-e55994f0ac83
+      percentage: 100
+
+  # PDL_00016 Propane — sites mode 100%
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000016-0000-0000-0000-00000000000a
+      pdl_id: 7c112085-e639-41df-a28d-c08f10d44576
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+
+  # PDL_00017 Butane — sites mode 100%
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000017-0000-0000-0000-00000000000a
+      pdl_id: 45b588a2-1004-422c-a976-7279c8187378
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+
+  # PDL_00018 Fioul Domestique — sites mode 100%
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000018-0000-0000-0000-00000000000a
+      pdl_id: f5a44fad-37ab-4dee-a930-22557bdf76a4
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+
+  # PDL_00019 Charbon Agglomérés Briquettes — sites mode 100%
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000019-0000-0000-0000-00000000000a
+      pdl_id: fa5e6412-effd-4c23-b991-2cc7791199a4
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+
+  # PDL_00020 Autres Combustibles Fossiles — sites mode 100%
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000020-0000-0000-0000-00000000000a
+      pdl_id: 95fb3cea-1276-4054-b019-0d56d32dc9ff
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+
+  # Enedis mock electricity PDLs — sites mode 100%
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 0e0e0000-0000-4000-8000-000000000100
+      pdl_id: 0e0e0000-0000-4000-8000-000000000100
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 0e0e0000-0000-4000-8000-000000000111
+      pdl_id: 0e0e0000-0000-4000-8000-000000000111
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 0e0e0000-0000-4000-8000-000000000166
+      pdl_id: 0e0e0000-0000-4000-8000-000000000166
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 0e0e0000-0000-4000-8000-000000000199
+      pdl_id: 0e0e0000-0000-4000-8000-000000000199
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 0e0e0000-0000-4000-8000-000000000177
+      pdl_id: 0e0e0000-0000-4000-8000-000000000177
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 0e0e0000-0000-4000-8000-000000000188
+      pdl_id: 0e0e0000-0000-4000-8000-000000000188
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 0e0e0000-0000-4000-8000-000000000144
+      pdl_id: 0e0e0000-0000-4000-8000-000000000144
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 0e0e0000-0000-4000-8000-000000000133
+      pdl_id: 0e0e0000-0000-4000-8000-000000000133
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id: null
+      percentage: 100
+
+  # PDL_00021 Eau — sites mode, 100 % sur le site principal
+  - model: app.models.pdl.DistributionPDL
+    data:
+      id: 00000021-0000-0000-0000-00000000000a
+      pdl_id: 3d5f0a2e-8c1b-4c77-9f01-2b9a6d4e7c10
+      site_id: dc7ea902-df3a-4a49-97a3-95133cf6c439
+      batiment_id:
+      percentage: 100

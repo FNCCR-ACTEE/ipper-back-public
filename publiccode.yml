@@ -1,0 +1,61 @@
+# Fiche descriptive lue par code.gouv.fr : https://yml.publiccode.tools
+publiccodeYmlVersion: "0"
+
+name: IPPER
+url: "https://github.com/FNCCR-ACTEE/ipper-back-public.git"
+landingURL: "https://ipper.fr"
+softwareVersion: "1.4.1"
+releaseDate: "2026-07-17"
+platforms:
+  - linux
+
+categories:
+  - property-management
+  - facility-management
+  - data-collection
+  - geographic-information-systems
+
+developmentStatus: stable
+softwareType: "standalone/backend"
+
+description:
+  fr:
+    shortDescription: >-
+      API d'IPPER, inventaire gratuit du patrimoine public, de l'énergie et de la
+      rénovation pour les organismes publics.
+    longDescription: |
+      IPPER (Inventaire Public du Patrimoine, de l'Énergie et de la Rénovation) est une
+      plateforme nationale gratuite qui aide les organismes publics à centraliser et à
+      normaliser les données de leur patrimoine : sites, bâtiments, points de livraison
+      d'énergie, consommations et véhicules.
+
+      Ce dépôt contient l'API d'IPPER, une application FastAPI qui s'appuie sur une base
+      PostgreSQL avec PostGIS. L'interface web qui l'utilise est publiée dans le dépôt
+      ipper-front (https://github.com/FNCCR-ACTEE/ipper-front-public).
+    features:
+      - Inventaire des sites et des bâtiments d'un organisme public
+      - Suivi des points de livraison et des consommations d'énergie
+      - Suivi des consommations des véhicules
+      - Cartographie du patrimoine
+      - Connexion par ProConnect
+      - API d'administration
+      - API partenaires
+
+organisation:
+  name: SASU FNCCR
+  uri: "https://www.fnccr.asso.fr"
+
+legal:
+  license: MIT
+  mainCopyrightOwner: SASU FNCCR
+
+maintenance:
+  type: internal
+  contacts:
+    - name: Équipe IPPER
+      email: ipper@fnccr.asso.fr
+
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - fr

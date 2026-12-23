@@ -1,0 +1,381 @@
+services:
+  # PostgreSQL avec PostGIS
+  db:
+    restart: always
+    # PostGis official doesn't support ARM64 (Apple Silicon)
+    # Need of hstore, postgis_raster, postgis_topology extensions
+    image: kartoza/postgis:18-3.6
+    container_name: ${COMPOSE_PROJECT_NAME:-ipper}-db
+    shm_size: "16g"
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:-gis}
+      POSTGRES_USER: ${DATABASE_USER:-docker}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-docker}
+    ports:
+      # DATABASE_HOST_PORT: port published on the machine (shifted per
+      # worktree); DATABASE_PORT stays the in-network port used by the app.
+      - ${DATABASE_HOST_PORT:-${DATABASE_PORT:-5432}}:5432
+    volumes:
+      - ./app/config/postgis/extra.conf:/settings/extra.conf
+      - ./app/db/backups:/var/lib/postgresql/backups
+      - ipper-db:/var/lib/postgresql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -d ${DATABASE_NAME:-gis} -h ${DATABASE_HOST:-db} -q || exit 1",
+        ]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 30
+
+  # Backend API
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ${COMPOSE_PROJECT_NAME:-ipper}-backend
+    # Comes back on its own after a DB restore (make setup-db drops the schema).
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-8000}:8000"
+    environment:
+      # Necessaire au up du conteneur
+      ENVIRONMENT: ${ENVIRONMENT:-local}
+      DATABASE_USER: ${DATABASE_USER:-docker}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-docker}
+      DATABASE_HOST: ${DATABASE_HOST:-db}
+      DATABASE_PORT: ${DATABASE_PORT:-5432}
+      DATABASE_NAME: ${DATABASE_NAME:-gis}
+    volumes:
+      # Necessaire à la configuration de Pydantic
+      # Copie le fichier .env dans le conteneur
+      - ./.env:/code/.env
+      # Volume pour hot-reload, code source seulement
+      - ./app/:/code/app/
+      - ./tests:/code/tests
+      - ./pyproject.toml:/code/pyproject.toml
+      - ./uv.lock:/code/uv.lock
+    command: ["uvicorn", "app.main:ipper", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+    depends_on:
+      db:
+        condition: service_healthy
+      # The MCP OAuth reads its discovery document at startup.
+      keycloak:
+        condition: service_healthy
+
+  # Procrastinate worker (async email sends)
+  # Réutilise l'image backend et la base PostgreSQL comme file d'attente.
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ${COMPOSE_PROJECT_NAME:-ipper}-worker
+    # A few restarts cover a transient failure; past 5, the worker stays down
+    # instead of looping on a database that is not set up yet (check_referentiel_ready
+    # exits at every start and burned the CPU of the machine). make setup-db, which
+    # drops the schema under it, restarts it once the database is ready.
+    restart: on-failure:5
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-local}
+      DATABASE_USER: ${DATABASE_USER:-docker}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-docker}
+      DATABASE_HOST: ${DATABASE_HOST:-db}
+      DATABASE_PORT: ${DATABASE_PORT:-5432}
+      DATABASE_NAME: ${DATABASE_NAME:-gis}
+    volumes:
+      - ./.env:/code/.env
+      - ./app/:/code/app/
+      - ./pyproject.toml:/code/pyproject.toml
+      - ./uv.lock:/code/uv.lock
+    command: ["python", "-m", "app.worker.run"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Frontend (local build from FRONT_DIR, resolved by the Makefile and
+  # written into .env by make setup-env; defaults to the sibling checkout)
+  frontend:
+    build:
+      context: ${FRONT_DIR:-../ipper-front}
+      dockerfile: Dockerfile.local
+    container_name: ${COMPOSE_PROJECT_NAME:-ipper}-frontend
+    ports:
+      - "${FRONT_PORT:-4200}:4200"
+    environment:
+      # ng serve proxies /api here (proxy.conf.js) so the browser stays
+      # same-origin on :4200; inside compose the backend is not localhost.
+      # Override to point at a deployed backend instead of the local one:
+      #   API_PROXY_TARGET=https://dev.ipper.fr make restart-front
+      API_PROXY_TARGET: ${API_PROXY_TARGET:-http://backend:8000}
+    volumes:
+      - ${FRONT_DIR:-../ipper-front}:/app
+      - /app/node_modules
+    depends_on:
+      - backend
+
+  # pgAdmin - Interface web pour PostgreSQL
+  # Ne démarre pas par défaut, utiliser: make pgadmin-up
+  pgadmin:
+    profiles:
+      - tools
+    image: dpage/pgadmin4:latest
+    container_name: ${COMPOSE_PROJECT_NAME:-ipper}-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@ipper.fr}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False" # pragma: allowlist secret
+      # Configuration de connexion automatique via variables d'environnement
+      PGADMIN_SERVER_JSON_FILE: /tmp/servers.json
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    entrypoint: >
+      /bin/sh -c "
+      echo '{
+        \"Servers\": {
+          \"1\": {
+            \"Name\": \"IPPER Local Database\",
+            \"Group\": \"Local\",
+            \"Host\": \"db\",
+            \"Port\": ${DATABASE_PORT:-5432},
+            \"MaintenanceDB\": \"postgres\",
+            \"Username\": \"${DATABASE_USER:-docker}\",
+            \"SSLMode\": \"prefer\",
+            \"Comment\": \"Base de données PostgreSQL/PostGIS locale pour IPPER\",
+            \"PassFile\": \"/tmp/pgpassfile\"
+          }
+        }
+      }' > /tmp/servers.json &&
+      echo 'db:${DATABASE_PORT:-5432}:*:${DATABASE_USER:-docker}:${DATABASE_PASSWORD:-docker}' > /tmp/pgpassfile &&
+      chmod 600 /tmp/pgpassfile &&
+      /entrypoint.sh
+      "
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - default
+
+  # Development OpenID Connect provider (OIDC_PROVIDER_NAME=Keycloak): the fictitious
+  # @example.org accounts of users.yaml, password "ipper". Local only: deployed
+  # environments use deployment/docker-compose*.yml.
+  # The browser reaches it on localhost:IDP_PORT; the backend on keycloak:8080.
+  # KC_HOSTNAME fixes the issuer and the authorization endpoint on the browser
+  # URL, KC_HOSTNAME_BACKCHANNEL_DYNAMIC keeps token/jwks/userinfo on the host
+  # the backend called, so both sides see the same issuer.
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.3
+    container_name: ${COMPOSE_PROJECT_NAME:-ipper}-keycloak
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin # pragma: allowlist secret
+      KC_HOSTNAME: http://localhost:${IDP_PORT:-8180}
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"
+      KC_HEALTH_ENABLED: "true"
+    ports:
+      - "${IDP_PORT:-8180}:8080"
+    volumes:
+      - ./app/config/keycloak/ipper-realm.json:/opt/keycloak/data/import/ipper-realm.json:ro
+    healthcheck:
+      # No curl in the image: a raw HTTP request on the management port.
+      test:
+        [
+          "CMD-SHELL",
+          "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && grep -q '\"UP\"' <&3",
+        ]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 12
+
+  # S3-compatible object storage (RustFS): local stand-in for the ADEME Scaleway
+  # buckets. The app reaches it on http://s3:9000 (S3_ENDPOINT_URL), the browser
+  # opens the console on localhost:S3_CONSOLE_PORT/rustfs/console/.
+  # MinIO stopped publishing its community images in October 2025.
+  s3:
+    image: rustfs/rustfs:1.0.7
+    container_name: ${COMPOSE_PROJECT_NAME:-ipper}-s3
+    restart: unless-stopped
+    environment:
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: 0.0.0.0:9000
+      RUSTFS_CONSOLE_ADDRESS: 0.0.0.0:9001
+      RUSTFS_CONSOLE_ENABLE: "true"
+      RUSTFS_ACCESS_KEY: ${S3_ACCESS_KEY:-ipper-local}
+      RUSTFS_SECRET_KEY: ${S3_SECRET_KEY:-ipper-local-secret}
+    ports:
+      - "${S3_PORT:-9000}:9000"
+      - "${S3_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - s3-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9000/health >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  # One-shot: creates the bucket (idempotent) and the 7-day expiration of
+  # quarantaine/, as on the ADEME buckets.
+  s3-init:
+    image: amazon/aws-cli:2.44.1
+    container_name: ${COMPOSE_PROJECT_NAME:-ipper}-s3-init
+    restart: "no"
+    environment:
+      AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY:-ipper-local}
+      AWS_SECRET_ACCESS_KEY: ${S3_SECRET_KEY:-ipper-local-secret}
+      AWS_DEFAULT_REGION: ${S3_REGION:-fr-par}
+      S3_BUCKET: ${S3_BUCKET:-ipper-local}
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        aws --endpoint-url http://s3:9000 s3api head-bucket --bucket "$$S3_BUCKET" 2>/dev/null
+        || aws --endpoint-url http://s3:9000 s3api create-bucket --bucket "$$S3_BUCKET";
+        aws --endpoint-url http://s3:9000 s3api put-bucket-lifecycle-configuration --bucket "$$S3_BUCKET"
+        --lifecycle-configuration '{"Rules":[{"ID":"quarantaine-7-jours","Status":"Enabled","Filter":{"Prefix":"quarantaine/"},"Expiration":{"Days":7}}]}'
+        && echo "Bucket $$S3_BUCKET prêt"
+    depends_on:
+      s3:
+        condition: service_healthy
+
+  # ADEME antivirus API (av-scanner), profile "antivirus" (make up-antivirus).
+  # Images of ademe-group/avscanner/avscanner on the ADEME GitLab registry:
+  # docker login cr-gitlab.ademe.fr with a read_registry token and the Reporter
+  # role on that project. Reference stack: zz-dev-stack/ of that repository.
+  # The app reaches it on http://av-api-httpd (AV_SCANNER_URL).
+  av-db:
+    profiles: [antivirus]
+    image: postgres:18-alpine
+    container_name: ${COMPOSE_PROJECT_NAME:-ipper}-av-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: avscanner
+      POSTGRES_PASSWORD: avscanner # pragma: allowlist secret
+      POSTGRES_DB: avscanner
+    volumes:
+      - av-db-data:/var/lib/postgresql
+
+  av-api-server:
+    profiles: [antivirus]
+    image: &av-api-server-image cr-gitlab.ademe.fr/ademe-group/avscanner/avscanner/api/server:main-d8e2a37c
+    platform: linux/amd64
+    container_name: ${COMPOSE_PROJECT_NAME:-ipper}-av-api-server
+    restart: unless-stopped
+    environment: &av-api-env
+      # Scanners are reached by host name (the values of AV_SCANNERS), port 49000.
+      AV_SCANNERS: ${AV_SCANNER_ENGINES:-scanner-ok}
+      STORAGE_TYPE: FS
+      # Same per-file limit as ADEME (32 MB).
+      API_SCANNER_MAX_FILE_SIZE: 32M
+      DATABASE_HOST: av-db
+      DATABASE_PORT: "5432"
+      DATABASE_NAME: avscanner
+      DATABASE_USER: avscanner
+      DATABASE_PASSWORD: avscanner # pragma: allowlist secret
+    volumes:
+      - av-data:/var/scanner
+    depends_on:
+      - av-db
+
+  av-async-engine:
+    profiles: [antivirus]
+    image: *av-api-server-image
+    platform: linux/amd64
+    container_name: ${COMPOSE_PROJECT_NAME:-ipper}-av-async-engine
+    restart: unless-stopped
+    command: ["php", "async-engine.php"]
+    environment: *av-api-env
+    volumes:
+      - av-data:/var/scanner
+    depends_on:
+      - av-db
+
+  av-api-httpd:
+    profiles: [antivirus]
+    image: cr-gitlab.ademe.fr/ademe-group/avscanner/avscanner/api/httpd:main-d8e2a37c
+    platform: linux/amd64
+    container_name: ${COMPOSE_PROJECT_NAME:-ipper}-av-api-httpd
+    restart: unless-stopped
+    user: "1971:1976"
+    environment:
+      PHPFPM_HOST: av-api-server
+    ports:
+      - "${AV_SCANNER_PORT:-9005}:80"
+    depends_on:
+      av-api-server:
+        condition: service_healthy
+
+  # Fake scanner that always answers OK: light (about 20 MB), default engine.
+  av-scanner-ok:
+    profiles: [antivirus]
+    image: cr-gitlab.ademe.fr/ademe-group/avscanner/avscanner/scanners/scanner-ok:main-d8e2a37c
+    platform: linux/amd64
+    container_name: ${COMPOSE_PROJECT_NAME:-ipper}-av-scanner-ok
+    restart: unless-stopped
+    environment:
+      STORAGE_TYPE: FS
+    volumes:
+      - av-data:/var/scanner:ro
+    networks:
+      default:
+        aliases: [scanner-ok]
+
+  # Real ClamAV engine, profile "antivirus-clamd" (make up-antivirus CLAMD=1),
+  # about 1.1 GB of RAM. cvd-proxy mirrors the signature database.
+  av-cvd-proxy:
+    profiles: [antivirus-clamd]
+    image: cr-gitlab.ademe.fr/ademe-group/avscanner/avscanner/clamav-cvd-proxy:main-d8e2a37c
+    platform: linux/amd64
+    container_name: ${COMPOSE_PROJECT_NAME:-ipper}-av-cvd-proxy
+    restart: unless-stopped
+    volumes:
+      - av-clamav-db:/var/www/html
+    networks:
+      default:
+        aliases: [cvd-proxy]
+
+  av-scanner-clamd:
+    profiles: [antivirus-clamd]
+    image: cr-gitlab.ademe.fr/ademe-group/avscanner/avscanner/scanners/scanner-clamd:main-d8e2a37c
+    platform: linux/amd64
+    container_name: ${COMPOSE_PROJECT_NAME:-ipper}-av-scanner-clamd
+    restart: unless-stopped
+    environment:
+      STORAGE_TYPE: FS
+      SERVICE_NAME: scanner-clamd
+    volumes:
+      - av-data:/var/scanner:ro
+      - av-tmp:/tmp/scanner
+    depends_on:
+      av-cvd-proxy:
+        condition: service_healthy
+    networks:
+      default:
+        aliases: [scanner-clamd]
+
+volumes:
+  ipper-db:
+    driver: local
+  pgadmin-data:
+    driver: local
+  s3-data:
+    driver: local
+  av-db-data:
+    driver: local
+  av-clamav-db:
+    driver: local
+  # Files under scan, shared by the API (read-write) and the scanners (read-only).
+  av-data:
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: "size=512M,uid=33,gid=33,mode=2750"
+  av-tmp:
+    driver_opts:
+      type: tmpfs
+      device: tmpfs
+      o: "size=1024M,uid=33,gid=33,mode=2770"

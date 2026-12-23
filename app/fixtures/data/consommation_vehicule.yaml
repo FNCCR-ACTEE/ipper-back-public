@@ -1,0 +1,325 @@
+objects:
+  # ========== VINCENNES (SIREN: 219400801) ==========
+  # Historique 2021-2026 avec wide table format (all 4 energies per row)
+
+  # 2021 - Electric only
+  - model: app.models.consommation_vehicule.ConsommationVehicule
+    data:
+      id: d4e5f6a7-b8c9-4d5e-8f9a-0b1c2d3e4f5a
+      op_id: "219400801"
+      annee: 2021
+      # Essence (default: 0)
+      essence_valeur: 0
+      essence_unit: litre
+      essence_nombre_vehicules: 0
+      essence_kwh: 0
+      # Diesel (default: 0)
+      diesel_valeur: 0
+      diesel_unit: litre
+      diesel_nombre_vehicules: 0
+      diesel_kwh: 0
+      # Gaz (default: 0)
+      gaz_valeur: 0
+      gaz_unit: litre
+      gaz_nombre_vehicules: 0
+      gaz_kwh: 0
+      # Électrique (only energy with data)
+      electrique_valeur: 15000.0
+      electrique_unit: kwh
+      electrique_nombre_vehicules: 20
+      electrique_kwh: 15000.0
+      # Total
+      consommation_kwh_totale: 15000.0
+
+  # 2022 - Essence only
+  - model: app.models.consommation_vehicule.ConsommationVehicule
+    data:
+      id: c3d4e5f6-a7b8-4c5d-8e9f-0a1b2c3d4e5f
+      op_id: "219400801"
+      annee: 2022
+      # Essence (only energy with data)
+      essence_valeur: 5000.0
+      essence_unit: litre
+      essence_nombre_vehicules: 18
+      essence_kwh: 45500.0 # 5000 × 9.1
+      # Diesel (default: 0)
+      diesel_valeur: 0
+      diesel_unit: litre
+      diesel_nombre_vehicules: 0
+      diesel_kwh: 0
+      # Gaz (default: 0)
+      gaz_valeur: 0
+      gaz_unit: litre
+      gaz_nombre_vehicules: 0
+      gaz_kwh: 0
+      # Électrique (default: 0)
+      electrique_valeur: 0
+      electrique_unit: kwh
+      electrique_nombre_vehicules: 0
+      electrique_kwh: 0
+      # Total
+      consommation_kwh_totale: 45500.0
+
+  # 2023 - Mixed energies (diesel, électrique, essence)
+  - model: app.models.consommation_vehicule.ConsommationVehicule
+    data:
+      id: b2c3d4e5-f6a7-4b5c-8d9e-0f1a2b3c4d5e
+      op_id: "219400801"
+      annee: 2023
+      # Essence
+      essence_valeur: 850.0
+      essence_unit: litre
+      essence_nombre_vehicules: 3
+      essence_kwh: 7735.0 # 850 × 9.1
+      # Diesel
+      diesel_valeur: 1500.0
+      diesel_unit: litre
+      diesel_nombre_vehicules: 12
+      diesel_kwh: 14550.0 # 1500 × 9.7
+      # Gaz (default: 0)
+      gaz_valeur: 0
+      gaz_unit: litre
+      gaz_nombre_vehicules: 0
+      gaz_kwh: 0
+      # Électrique
+      electrique_valeur: 1800.0
+      electrique_unit: kwh
+      electrique_nombre_vehicules: 5
+      electrique_kwh: 1800.0
+      # Total
+      consommation_kwh_totale: 24085.0 # 7735 + 14550 + 0 + 1800
+
+  # 2024 - Diesel dominant
+  - model: app.models.consommation_vehicule.ConsommationVehicule
+    data:
+      id: a1b2c3d4-e5f6-4a5b-8c9d-0e1f2a3b4c5d
+      op_id: "219400801"
+      annee: 2024
+      # Essence (minimal)
+      essence_valeur: 200.0
+      essence_unit: litre
+      essence_nombre_vehicules: 2
+      essence_kwh: 1820.0 # 200 × 9.1
+      # Diesel (main energy)
+      diesel_valeur: 2500.0
+      diesel_unit: litre
+      diesel_nombre_vehicules: 15
+      diesel_kwh: 24250.0 # 2500 × 9.7
+      # Gaz (default: 0)
+      gaz_valeur: 0
+      gaz_unit: litre
+      gaz_nombre_vehicules: 0
+      gaz_kwh: 0
+      # Électrique (minimal)
+      electrique_valeur: 500.0
+      electrique_unit: kwh
+      electrique_nombre_vehicules: 3
+      electrique_kwh: 500.0
+      # Total
+      consommation_kwh_totale: 26570.0 # 1820 + 24250 + 0 + 500
+
+  # 2025 - All 4 energies with values
+  - model: app.models.consommation_vehicule.ConsommationVehicule
+    data:
+      id: 11111111-2222-3333-4444-555555555555
+      op_id: "219400801"
+      annee: 2025
+      # Essence
+      essence_valeur: 1000.0
+      essence_unit: litre
+      essence_nombre_vehicules: 10
+      essence_kwh: 9100.0 # 1000 × 9.1
+      # Diesel
+      diesel_valeur: 1500.0
+      diesel_unit: litre
+      diesel_nombre_vehicules: 12
+      diesel_kwh: 14550.0 # 1500 × 9.7
+      # Gaz (first time with data)
+      gaz_valeur: 300.0
+      gaz_unit: litre
+      gaz_nombre_vehicules: 4
+      gaz_kwh: 2790.0 # 300 × 9.3
+      # Électrique
+      electrique_valeur: 5000.0
+      electrique_unit: kwh
+      electrique_nombre_vehicules: 8
+      electrique_kwh: 5000.0
+      # Total
+      consommation_kwh_totale: 31440.0 # 9100 + 14550 + 2790 + 5000
+
+  # 2026 - Transition to more electric
+  - model: app.models.consommation_vehicule.ConsommationVehicule
+    data:
+      id: 22222222-3333-4444-5555-666666666666
+      op_id: "219400801"
+      annee: 2026
+      # Essence (reduced)
+      essence_valeur: 500.0
+      essence_unit: litre
+      essence_nombre_vehicules: 5
+      essence_kwh: 4550.0 # 500 × 9.1
+      # Diesel (reduced)
+      diesel_valeur: 1000.0
+      diesel_unit: litre
+      diesel_nombre_vehicules: 8
+      diesel_kwh: 9700.0 # 1000 × 9.7
+      # Gaz (stable)
+      gaz_valeur: 250.0
+      gaz_unit: litre
+      gaz_nombre_vehicules: 3
+      gaz_kwh: 2325.0 # 250 × 9.3
+      # Électrique (increasing)
+      electrique_valeur: 12000.0
+      electrique_unit: kwh
+      electrique_nombre_vehicules: 15
+      electrique_kwh: 12000.0
+      # Total
+      consommation_kwh_totale: 28575.0 # 4550 + 9700 + 2325 + 12000
+
+  # ========== MALAKOFF (SIREN: 219200466) ==========
+  # Historique 2022-2026
+
+  # 2022 - Diesel only
+  - model: app.models.consommation_vehicule.ConsommationVehicule
+    data:
+      id: 33333333-4444-5555-6666-777777777777
+      op_id: "219200466"
+      annee: 2022
+      # Essence (default: 0)
+      essence_valeur: 0
+      essence_unit: litre
+      essence_nombre_vehicules: 0
+      essence_kwh: 0
+      # Diesel (only energy with data)
+      diesel_valeur: 3500.0
+      diesel_unit: litre
+      diesel_nombre_vehicules: 14
+      diesel_kwh: 33950.0 # 3500 × 9.7
+      # Gaz (default: 0)
+      gaz_valeur: 0
+      gaz_unit: litre
+      gaz_nombre_vehicules: 0
+      gaz_kwh: 0
+      # Électrique (default: 0)
+      electrique_valeur: 0
+      electrique_unit: kwh
+      electrique_nombre_vehicules: 0
+      electrique_kwh: 0
+      # Total
+      consommation_kwh_totale: 33950.0
+
+  # 2023 - Essence dominant
+  - model: app.models.consommation_vehicule.ConsommationVehicule
+    data:
+      id: 44444444-5555-6666-7777-888888888888
+      op_id: "219200466"
+      annee: 2023
+      # Essence (main energy)
+      essence_valeur: 3000.0
+      essence_unit: litre
+      essence_nombre_vehicules: 16
+      essence_kwh: 27300.0 # 3000 × 9.1
+      # Diesel (minimal)
+      diesel_valeur: 500.0
+      diesel_unit: litre
+      diesel_nombre_vehicules: 3
+      diesel_kwh: 4850.0 # 500 × 9.7
+      # Gaz (default: 0)
+      gaz_valeur: 0
+      gaz_unit: litre
+      gaz_nombre_vehicules: 0
+      gaz_kwh: 0
+      # Électrique (minimal)
+      electrique_valeur: 200.0
+      electrique_unit: kwh
+      electrique_nombre_vehicules: 2
+      electrique_kwh: 200.0
+      # Total
+      consommation_kwh_totale: 32350.0 # 27300 + 4850 + 0 + 200
+
+  # 2024 - Electric transition
+  - model: app.models.consommation_vehicule.ConsommationVehicule
+    data:
+      id: 55555555-6666-7777-8888-999999999999
+      op_id: "219200466"
+      annee: 2024
+      # Essence (reduced)
+      essence_valeur: 800.0
+      essence_unit: litre
+      essence_nombre_vehicules: 6
+      essence_kwh: 7280.0 # 800 × 9.1
+      # Diesel (reduced)
+      diesel_valeur: 400.0
+      diesel_unit: litre
+      diesel_nombre_vehicules: 4
+      diesel_kwh: 3880.0 # 400 × 9.7
+      # Gaz (default: 0)
+      gaz_valeur: 0
+      gaz_unit: litre
+      gaz_nombre_vehicules: 0
+      gaz_kwh: 0
+      # Électrique (increasing)
+      electrique_valeur: 12000.0
+      electrique_unit: kwh
+      electrique_nombre_vehicules: 18
+      electrique_kwh: 12000.0
+      # Total
+      consommation_kwh_totale: 23160.0 # 7280 + 3880 + 0 + 12000
+
+  # 2025 - Mixed energies including gaz
+  - model: app.models.consommation_vehicule.ConsommationVehicule
+    data:
+      id: 66666666-7777-8888-9999-aaaaaaaaaaaa
+      op_id: "219200466"
+      annee: 2025
+      # Essence
+      essence_valeur: 2000.0
+      essence_unit: litre
+      essence_nombre_vehicules: 10
+      essence_kwh: 18200.0 # 2000 × 9.1
+      # Diesel
+      diesel_valeur: 1800.0
+      diesel_unit: litre
+      diesel_nombre_vehicules: 12
+      diesel_kwh: 17460.0 # 1800 × 9.7
+      # Gaz (first time with data)
+      gaz_valeur: 150.0
+      gaz_unit: litre
+      gaz_nombre_vehicules: 2
+      gaz_kwh: 1395.0 # 150 × 9.3
+      # Électrique
+      electrique_valeur: 8000.0
+      electrique_unit: kwh
+      electrique_nombre_vehicules: 12
+      electrique_kwh: 8000.0
+      # Total
+      consommation_kwh_totale: 45055.0 # 18200 + 17460 + 1395 + 8000
+
+  # 2026 - Further electric transition
+  - model: app.models.consommation_vehicule.ConsommationVehicule
+    data:
+      id: dddddddd-eeee-ffff-0000-111111111111
+      op_id: "219200466"
+      annee: 2026
+      # Essence (minimal)
+      essence_valeur: 600.0
+      essence_unit: litre
+      essence_nombre_vehicules: 5
+      essence_kwh: 5460.0 # 600 × 9.1
+      # Diesel (reduced)
+      diesel_valeur: 800.0
+      diesel_unit: litre
+      diesel_nombre_vehicules: 6
+      diesel_kwh: 7760.0 # 800 × 9.7
+      # Gaz (minimal)
+      gaz_valeur: 100.0
+      gaz_unit: litre
+      gaz_nombre_vehicules: 1
+      gaz_kwh: 930.0 # 100 × 9.3
+      # Électrique (dominant)
+      electrique_valeur: 18000.0
+      electrique_unit: kwh
+      electrique_nombre_vehicules: 25
+      electrique_kwh: 18000.0
+      # Total
+      consommation_kwh_totale: 32150.0 # 5460 + 7760 + 930 + 18000

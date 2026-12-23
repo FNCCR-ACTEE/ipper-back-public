@@ -1,0 +1,64 @@
+{
+  "body": [
+    {
+      "cle_interop_ban": "49328_68c08e_00144",
+      "code_insee": "49328",
+      "code_postal": "49400",
+      "nom_commune": "Saumur",
+      "nom_ld": "",
+      "nom_voie": "rue des landes de terrefort",
+      "numero": 144,
+      "position": {
+        "coordinates": [
+          -0.108010000992856,
+          47.25310901443222
+        ],
+        "crs": {
+          "properties": {
+            "name": "EPSG:4326"
+          },
+          "type": "name"
+        },
+        "type": "Point"
+      },
+      "rep": null
+    },
+    {
+      "cle_interop_ban": "75101_p260_00006",
+      "code_insee": "75101",
+      "code_postal": "75001",
+      "nom_commune": "Paris 1er Arrondissement",
+      "nom_ld": "",
+      "nom_voie": "Port du Louvre",
+      "numero": 6,
+      "position": {
+        "coordinates": [
+          2.33679,
+          48.859202
+        ],
+        "crs": {
+          "properties": {
+            "name": "EPSG:4326"
+          },
+          "type": "name"
+        },
+        "type": "Point"
+      },
+      "rep": null
+    }
+  ],
+  "body_text": null,
+  "elapsed_ms": 71.9,
+  "headers": {
+    "content-range": "0-1/*",
+    "content-type": "application/json; charset=utf-8"
+  },
+  "json": null,
+  "method": "GET",
+  "name": "adresse_by_key",
+  "params": {
+    "cle_interop_ban": "in.(49328_68c08e_00144,75101_p260_00006)"
+  },
+  "path": "/adresse",
+  "status_code": 200
+}
